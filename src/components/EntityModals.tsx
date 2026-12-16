@@ -92,7 +92,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={nombreCompleto}
               onChange={(e) => setNombreCompleto(e.target.value)}
-              placeholder="Ej. Grupo Industrial Bajío S.A. de C.V. o María Fernanda López"
+              placeholder="Ej. Desarrolladora Costera Montejo S.A. de C.V."
             />
             {errors.nombreCompleto && <span className="field-error">{errors.nombreCompleto}</span>}
           </div>
@@ -104,7 +104,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={documentoIdentificacion}
               onChange={(e) => setDocumentoIdentificacion(e.target.value)}
-              placeholder="Ej. RFC: GIB1408229K1"
+              placeholder="Ej. RFC: DCM1904128A1"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={telefono}
               onChange={(e) => setTelefono(e.target.value)}
-              placeholder="Ej. +52 55 5281 4401"
+              placeholder="Ej. +52 999 944 1201"
             />
             {errors.telefono && <span className="field-error">{errors.telefono}</span>}
           </div>
@@ -128,20 +128,20 @@ export const ClientModal: React.FC<{
               className="input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="cliente@empresa.com.mx"
+              placeholder="contacto@empresa.com.mx"
             />
             {errors.email && <span className="field-error">{errors.email}</span>}
             {errors.contacto && <span className="field-error">{errors.contacto}</span>}
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="cli-domicilio">Domicilio Procesal o Fiscal</label>
+            <label htmlFor="cli-domicilio">Domicilio en Yucatán / México</label>
             <input
               id="cli-domicilio"
               className="input"
               value={domicilio}
               onChange={(e) => setDomicilio(e.target.value)}
-              placeholder="Calle, número, colonia, alcaldía/municipio, entidad federativa"
+              placeholder="Calle, número, colonia o comisaría, Progreso / Mérida, Yucatán"
             />
           </div>
 
@@ -187,7 +187,7 @@ export const CaseModal: React.FC<{
   const [caratula, setCaratula] = useState<string>('');
   const [numeroInterno, setNumeroInterno] = useState<string>(nextCaseNumber);
   const [expedienteJudicial, setExpedienteJudicial] = useState<string>('');
-  const [materia, setMateria] = useState<LegalMatter>('Mercantil');
+  const [materia, setMateria] = useState<LegalMatter>('Inmobiliario');
   const [juzgado, setJuzgado] = useState<string>('');
   const [estado, setEstado] = useState<CaseStatus>('Activo');
   const [responsable, setResponsable] = useState<string>(activeStaffName);
@@ -230,7 +230,7 @@ export const CaseModal: React.FC<{
       responsable,
       fechaAlta,
       tiempoAltaSegundos: finalSeconds,
-      publicShareToken: `VERIF-FLS-${Math.floor(100000 + Math.random() * 899999)}`,
+      publicShareToken: `VERIF-E2FS-${Math.floor(100000 + Math.random() * 899999)}`,
       createdAt: now,
       updatedAt: now,
       createdBy: activeStaffName,
@@ -245,8 +245,8 @@ export const CaseModal: React.FC<{
       <div className="modal-card">
         <div className="modal-header">
           <div>
-            <span className="eyebrow">Módulo P1 · Apertura de Expediente</span>
-            <h2 id="modal-exp-h">Nuevo Expediente Jurídico</h2>
+            <span className="eyebrow">Módulo P1 · Apertura de Expediente Preventivo</span>
+            <h2 id="modal-exp-h">Nuevo Expediente / Trámite E²FS</h2>
           </div>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             <X size={18} />
@@ -292,19 +292,19 @@ export const CaseModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="exp-caratula">Carátula / Asunto del Expediente *</label>
+            <label htmlFor="exp-caratula">Carátula / Asunto Preventivo o Documental *</label>
             <input
               id="exp-caratula"
               className="input"
               value={caratula}
               onChange={(e) => setCaratula(e.target.value)}
-              placeholder="Ej. Amparo Indirecto contra Aseguramiento de Cuentas Bancarias"
+              placeholder="Ej. Regularización catastral, cédula vigente y gestión notarial de predio"
             />
             {errors.caratula && <span className="field-error">{errors.caratula}</span>}
           </div>
 
           <div className="field-group">
-            <label htmlFor="exp-num-interno">Número Interno FLEISER *</label>
+            <label htmlFor="exp-num-interno">Número Interno E²FS *</label>
             <input
               id="exp-num-interno"
               className="input mono"
@@ -315,18 +315,18 @@ export const CaseModal: React.FC<{
           </div>
 
           <div className="field-group">
-            <label htmlFor="exp-num-jud">Expediente Judicial / Carpeta (Opcional)</label>
+            <label htmlFor="exp-num-jud">Folio Catastral / Registral / Notarial (Opcional)</label>
             <input
               id="exp-num-jud"
               className="input mono"
               value={expedienteJudicial}
               onChange={(e) => setExpedienteJudicial(e.target.value)}
-              placeholder="Ej. 1420/2026-II"
+              placeholder="Ej. INSE-2026-412 / Folio Electrónico"
             />
           </div>
 
           <div className="field-group">
-            <label htmlFor="exp-materia">Materia *</label>
+            <label htmlFor="exp-materia">Área de Gestión *</label>
             <select
               id="exp-materia"
               className="select"
@@ -334,14 +334,14 @@ export const CaseModal: React.FC<{
               onChange={(e) => setMateria(e.target.value as LegalMatter)}
             >
               {[
+                'Inmobiliario',
+                'Notarial',
+                'Corporativo',
                 'Civil',
-                'Mercantil',
-                'Amparo',
                 'Familiar',
                 'Laboral',
-                'Corporativo',
                 'Administrativo',
-                'Penal',
+                'Mercantil',
               ].map((m) => (
                 <option key={m} value={m}>
                   {m}
@@ -358,7 +358,7 @@ export const CaseModal: React.FC<{
               value={estado}
               onChange={(e) => setEstado(e.target.value as CaseStatus)}
             >
-              {['Activo', 'En trámite', 'En sentencia', 'Suspendido', 'Concluido'].map((st) => (
+              {['Activo', 'En trámite', 'Suspendido', 'Concluido'].map((st) => (
                 <option key={st} value={st}>
                   {st}
                 </option>
@@ -367,18 +367,18 @@ export const CaseModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="exp-juzgado">Juzgado, Sala o Autoridad</label>
+            <label htmlFor="exp-juzgado">Dependencia, Registro o Notaría Coordinada</label>
             <input
               id="exp-juzgado"
               className="input"
               value={juzgado}
               onChange={(e) => setJuzgado(e.target.value)}
-              placeholder="Ej. Juzgado 6° de Distrito en Materia Administrativa en la CDMX"
+              placeholder="Ej. INSEJUPY Yucatán / Catastro de Progreso / Notaría Pública"
             />
           </div>
 
           <div className="field-group">
-            <label htmlFor="exp-responsable">Abogado Responsable *</label>
+            <label htmlFor="exp-responsable">Responsable Asignado *</label>
             <select
               id="exp-responsable"
               className="select"
@@ -423,7 +423,7 @@ export const CaseModal: React.FC<{
   );
 };
 
-/* 3. MODAL AUDIENCIA (P1) */
+/* 3. MODAL CITAS, FIRMAS NOTARIALES Y COMPARECENCIAS ADMINISTRATIVAS (P1) */
 export const HearingModal: React.FC<{
   cases: LegalCase[];
   preselectedCaseId?: string;
@@ -432,11 +432,11 @@ export const HearingModal: React.FC<{
   onClose: () => void;
 }> = ({ cases, preselectedCaseId, activeStaffName, onSave, onClose }) => {
   const [expedienteId, setExpedienteId] = useState(preselectedCaseId || cases[0]?.id || '');
-  const [tipo, setTipo] = useState('Audiencia Constitucional y Alegatos');
+  const [tipo, setTipo] = useState('Cita de Firma de Escritura / Revisión Notarial');
   const [fecha, setFecha] = useState(formatLocalISODate());
   const [hora, setHora] = useState('10:30');
   const [lugarModalidad, setLugarModalidad] = useState(
-    'Videoconferencia PJF / Juzgado de Distrito CDMX'
+    'Notaría Pública / INSEJUPY Mérida, Yucatán (Presencial)'
   );
   const [responsable, setResponsable] = useState(activeStaffName);
   const [notas, setNotas] = useState('');
@@ -478,8 +478,8 @@ export const HearingModal: React.FC<{
       <div className="modal-card">
         <div className="modal-header">
           <div>
-            <span className="eyebrow">Módulo P1 · Agenda Judicial</span>
-            <h2 id="modal-aud-h">Programar Audiencia</h2>
+            <span className="eyebrow">Módulo P1 · Agenda de Gestiones y Citas</span>
+            <h2 id="modal-aud-h">Programar Cita o Comparecencia</h2>
           </div>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             <X size={18} />
@@ -505,7 +505,7 @@ export const HearingModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="aud-tipo">Tipo de Audiencia *</label>
+            <label htmlFor="aud-tipo">Tipo de Cita, Firma o Comparecencia *</label>
             <input
               id="aud-tipo"
               className="input"
@@ -540,7 +540,7 @@ export const HearingModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="aud-lugar">Lugar o Modalidad (Presencial / Videoconferencia) *</label>
+            <label htmlFor="aud-lugar">Sede o Modalidad (Presencial / Videoconferencia) *</label>
             <input
               id="aud-lugar"
               className="input"
@@ -551,7 +551,7 @@ export const HearingModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="aud-resp">Abogado Responsable *</label>
+            <label htmlFor="aud-resp">Responsable Asignado *</label>
             <select
               id="aud-resp"
               className="select"
@@ -567,13 +567,13 @@ export const HearingModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="aud-notas">Notas de Preparación / Testigos</label>
+            <label htmlFor="aud-notas">Requisitos / Documentos a Llevar</label>
             <input
               id="aud-notas"
               className="input"
               value={notas}
               onChange={(e) => setNotas(e.target.value)}
-              placeholder="Ej. Llevar identificación vigente y pliego de posiciones cerrado"
+              placeholder="Ej. Identificación oficial vigente, constancia fiscal y recibo de derechos"
             />
           </div>
 
@@ -585,7 +585,7 @@ export const HearingModal: React.FC<{
               Cancelar
             </button>
             <button id="btn-save-hearing" type="submit" className="btn btn-primary">
-              Registrar Audiencia
+              Registrar Cita
             </button>
           </div>
         </form>
@@ -603,7 +603,7 @@ export const DocumentModal: React.FC<{
   onClose: () => void;
 }> = ({ cases, preselectedCaseId, activeStaffName, onSave, onClose }) => {
   const [expedienteId, setExpedienteId] = useState(preselectedCaseId || cases[0]?.id || '');
-  const [tipo, setTipo] = useState<DocumentType>('Promoción / Escrito');
+  const [tipo, setTipo] = useState<DocumentType>('Contrato / Convenio');
   const [fecha, setFecha] = useState(formatLocalISODate());
   const [descripcion, setDescripcion] = useState('');
   const [responsableCarga, setResponsableCarga] = useState(activeStaffName);
@@ -620,7 +620,7 @@ export const DocumentModal: React.FC<{
     setNombreArchivo(file.name);
     setTamanoBytes(file.size);
     if (!descripcion.trim()) {
-      setDescripcion(`Carga verificada de archivo ${file.name}`);
+      setDescripcion(`Carga verificada de instrumento ${file.name}`);
     }
     setHashing(true);
     try {
@@ -702,14 +702,14 @@ export const DocumentModal: React.FC<{
               onChange={(e) => setTipo(e.target.value as DocumentType)}
             >
               {[
-                'Demanda / Escrito Inicial',
-                'Contestación',
-                'Promoción / Escrito',
-                'Acuerdo Judicial',
-                'Prueba Documental',
-                'Poder / Identificación',
-                'Amparo / Suspensión',
-                'Sentencia / Laudo',
+                'Contrato / Convenio',
+                'Gestión Notarial / Escritura',
+                'Cédula / Plano Catastral (INSEJUPY)',
+                'Apostilla / Legalización',
+                'Permiso de Viaje para Menores',
+                'Compliance / Laboral Preventivo',
+                'Acta / Documento Corporativo',
+                'Dictamen Jurídico Preventivo',
               ].map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -750,7 +750,7 @@ export const DocumentModal: React.FC<{
               <span>
                 {nombreArchivo
                   ? `${nombreArchivo} (${Math.round(tamanoBytes / 1024)} KB)`
-                  : 'Elegir PDF, DOCX o imagen de acuse...'}
+                  : 'Elegir PDF, DOCX o imagen de documento/cédula...'}
               </span>
             </label>
             <input
@@ -779,13 +779,13 @@ export const DocumentModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="doc-desc">Descripción / Síntesis del Acuerdo o Promoción *</label>
+            <label htmlFor="doc-desc">Descripción / Síntesis del Instrumento o Constancia *</label>
             <input
               id="doc-desc"
               className="input"
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
-              placeholder="Ej. Acuse electrónico de presentación de demanda de amparo indirecto"
+              placeholder="Ej. Cédula catastral actualizada y plano verificado en Progreso, Yucatán"
             />
             {errors.descripcion && <span className="field-error">{errors.descripcion}</span>}
           </div>
@@ -834,7 +834,7 @@ export const DocumentModal: React.FC<{
   );
 };
 
-/* 5. MODAL TAREA / PLAZO PROCESAL (P2) */
+/* 5. MODAL TAREA / PLAZO ADMINISTRATIVO (P2) */
 export const TaskModal: React.FC<{
   cases: LegalCase[];
   clients: Client[];
@@ -922,7 +922,7 @@ export const TaskModal: React.FC<{
               value={vinculoTipo}
               onChange={(e) => handleTypeSwitch(e.target.value as 'expediente' | 'cliente')}
             >
-              <option value="expediente">Expediente Jurídico</option>
+              <option value="expediente">Expediente / Trámite</option>
               <option value="cliente">Cliente Directo</option>
             </select>
           </div>
@@ -953,13 +953,13 @@ export const TaskModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="tsk-titulo">Descripción de la Tarea o Término Procesal *</label>
+            <label htmlFor="tsk-titulo">Descripción de la Gestión o Plazo *</label>
             <input
               id="tsk-titulo"
               className="input"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
-              placeholder="Ej. Presentar recurso de revisión ante Oficialía de Partes"
+              placeholder="Ej. Recoger certificado de libertad de gravamen en INSEJUPY Mérida"
             />
             {errors.titulo && <span className="field-error">{errors.titulo}</span>}
           </div>
@@ -984,7 +984,7 @@ export const TaskModal: React.FC<{
               value={prioridad}
               onChange={(e) => setPrioridad(e.target.value as TaskPriority)}
             >
-              <option value="Alta">Alta (Término Fatal)</option>
+              <option value="Alta">Alta (Plazo Crítico)</option>
               <option value="Media">Media</option>
               <option value="Baja">Baja</option>
             </select>
@@ -1079,8 +1079,8 @@ export const CloudConfigModal: React.FC<{
         </div>
 
         <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)', marginBottom: '1rem' }}>
-          La suite guarda cambios de inmediato en almacenamiento local cifrado del navegador e
-          incluye reglas de seguridad <span className="mono">firestore.rules</span> por roles (
+          La suite guarda cambios de inmediato en almacenamiento local del navegador e incluye reglas
+          de seguridad <span className="mono">firestore.rules</span> por roles (
           <span className="mono">admin</span>, <span className="mono">abogado</span>,{' '}
           <span className="mono">auxiliar</span>). Si conectas un proyecto de Firebase, sincroniza
           automáticamente las colecciones en la nube.
@@ -1094,7 +1094,7 @@ export const CloudConfigModal: React.FC<{
               className="input mono"
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              placeholder="fleiser-legal-mx"
+              placeholder="e2fs-servicios-legales"
             />
           </div>
           <div className="field-group">
@@ -1104,7 +1104,7 @@ export const CloudConfigModal: React.FC<{
               className="input mono"
               value={authDomain}
               onChange={(e) => setAuthDomain(e.target.value)}
-              placeholder="fleiser-legal-mx.firebaseapp.com"
+              placeholder="e2fs-servicios-legales.firebaseapp.com"
             />
           </div>
           <div className="field-group span-2">

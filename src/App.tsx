@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   CheckSquare,
   Cloud,
+  Copy,
   FileText,
   FolderOpen,
   Globe,
+  MessageSquare,
   Moon,
   Plus,
   Scale,
@@ -19,6 +21,7 @@ import {
   ShieldCheck,
   Sun,
   Users,
+  Video,
 } from 'lucide-react';
 import { CaseDossierModal } from './components/CaseDossierModal';
 import {
@@ -69,15 +72,33 @@ type SuiteSection =
   | 'tareas'
   | 'metricas';
 
+const PREVENTIVE_SERVICES = [
+  'Contratos y Convenios Civiles / Mercantiles',
+  'Regularización Inmobiliaria y Catastral (INSEJUPY / Progreso / Mérida)',
+  'Gestión Notarial Previa y Certificados Registrales',
+  'Apostilla, Legalización Consular y Copias Certificadas',
+  'Permisos de Viaje para Menores y Documentación Familiar',
+  'Compliance Laboral Empresarial y Auditoría Preventiva',
+  'Concesiones, ZOFEMAT y Trámites Administrativos',
+];
+
+const YUCATAN_ZONES = [
+  'Progreso, Yucatán',
+  'Mérida, Yucatán',
+  'Chelem / Chicxulub / Costa Yucateca',
+  'Cancún / Quintana Roo',
+  'Otra Entidad de México (Videollamada)',
+];
+
 const CHECKLIST_ITEMS = [
   {
     id: 'chk-1',
-    role: 'Abogados',
-    text: 'Confirmar que los datos obligatorios del expediente coinciden con la práctica diaria del despacho.',
+    role: 'Titular y Colaboradores',
+    text: 'Confirmar que los datos obligatorios del expediente coinciden con la gestión preventiva y documental diaria.',
   },
   {
     id: 'chk-2',
-    role: 'Abogados',
+    role: 'Titular y Colaboradores',
     text: 'Crear 3 expedientes reales o simulados y verificar registro en menos de 3 minutos.',
   },
   {
@@ -92,12 +113,12 @@ const CHECKLIST_ITEMS = [
   },
   {
     id: 'chk-5',
-    role: 'Abogados y Auxiliares',
-    text: 'Revisar el radar de audiencias próximas y confirmar cobertura total de los siguientes 7 días.',
+    role: 'Equipo Jurídico',
+    text: 'Revisar el radar de citas y comparecencias próximas y confirmar cobertura total de los siguientes 7 días.',
   },
   {
     id: 'chk-6',
-    role: 'Equipo de Producto',
+    role: 'Producto',
     text: 'Confirmar cero defectos P1 abiertos en integridad de datos, alta de expedientes y vencimientos.',
   },
 ];
@@ -112,6 +133,12 @@ export function App() {
     () => Boolean(getEnvOrSavedFirebaseConfig())
   );
   const [toast, setToast] = useState<string | null>(null);
+
+  // Estado del Embudo Comercial de Solicitud de Diagnóstico (Sin regalar asesorías completas)
+  const [funnelService, setFunnelService] = useState<string>(PREVENTIVE_SERVICES[1]);
+  const [funnelZone, setFunnelZone] = useState<string>(YUCATAN_ZONES[0]);
+  const [funnelName, setFunnelName] = useState<string>('');
+  const [funnelNote, setFunnelNote] = useState<string>('');
 
   // Filtros de Expedientes (P1: cliente, estado, responsable + texto)
   const [caseSearch, setCaseSearch] = useState('');
@@ -233,6 +260,7 @@ export function App() {
         c.numeroInterno.toLowerCase().includes(q) ||
         c.expedienteJudicial.toLowerCase().includes(q) ||
         c.materia.toLowerCase().includes(q) ||
+        c.juzgado.toLowerCase().includes(q) ||
         cliName.includes(q)
       );
     });
@@ -309,14 +337,14 @@ export function App() {
       });
       return { ...prev, cases };
     });
-    notify(`Estado procesal actualizado a "${newStatus}".`);
+    notify(`Estado del trámite actualizado a "${newStatus}".`);
   };
 
   const handleSaveHearing = (hearing: Hearing) => {
     setDb((prev) => ({ ...prev, hearings: [hearing, ...prev.hearings] }));
     syncEntityToFirestore('hearings', hearing);
     setHearingModalState({ open: false });
-    notify(`Audiencia "${hearing.tipo}" agendada para el ${hearing.fecha}.`);
+    notify(`Cita "${hearing.tipo}" agendada para el ${hearing.fecha}.`);
   };
 
   const handleSaveDocument = (docRecord: LegalDocument) => {
@@ -360,7 +388,7 @@ export function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Audiencia_${hearing.fecha}.ics`;
+    a.download = `Cita_E2FS_${hearing.fecha}.ics`;
     a.click();
     URL.revokeObjectURL(url);
     notify('Evento de calendario (.ics) descargado.');
@@ -368,14 +396,15 @@ export function App() {
 
   const handleShareFirmDiagnostic = () => {
     const shareText = [
-      '🏛️ *ÍNDICE DE CONTROL PROCESAL · FLEISER*',
-      '*Servicios Jurídicos Fleites Serrano*',
-      `• Índice de Salud Procesal: *${metrics.firmHealthIndex}/100*`,
-      `• Expedientes activos/registrados: ${metrics.totalCases} (${metrics.casesUnder3MinPct}% dados de alta en < 3 min)`,
+      '🏛️ *ÍNDICE DE CONTROL PREVENTIVO · E²FS*',
+      '*Servicios Legales Fleites Serrano · Abogado Enrique Fleites*',
+      '_Progreso y Mérida, Yucatán_',
+      `• Índice de Salud Documental: *${metrics.firmHealthIndex}/100*`,
+      `• Expedientes gestionados: ${metrics.totalCases} (${metrics.casesUnder3MinPct}% dados de alta en < 3 min)`,
       `• Cumplimiento preventivo de plazos: ${metrics.deadlineCompliancePct}%`,
       `• Precisión de auditoría en vencimientos: ${metrics.overdueVerificationScore.passed}/${metrics.overdueVerificationScore.total}`,
       '',
-      'Calcula tus términos judiciales gratis en FLEISER LegalTech México',
+      'Servicios jurídicos preventivos, contratos, gestión notarial e inmobiliaria en Yucatán.',
     ].join('\n');
     window.open(
       `https://wa.me/?text=${encodeURIComponent(shareText)}`,
@@ -384,12 +413,41 @@ export function App() {
     );
   };
 
+  const buildQualifiedFunnelText = () => {
+    return [
+      '🏛️ *SOLICITUD DE DIAGNÓSTICO JURÍDICO PREVENTIVO*',
+      '*Servicios Legales Fleites Serrano (E²FS) · Abogado Enrique Fleites*',
+      `• Servicio requerido: *${funnelService}*`,
+      `• Ubicación / Municipio: *${funnelZone}*`,
+      funnelName.trim() ? `• Nombre / Empresa: ${funnelName.trim()}` : '',
+      funnelNote.trim() ? `• Contexto breve del trámite: ${funnelNote.trim()}` : '',
+      '',
+      'Solicito agendar videollamada de diagnóstico para revisar requisitos y propuesta comercial.',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
+  const handleOpenFunnelWhatsApp = () => {
+    const text = buildQualifiedFunnelText();
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCopyFunnelText = async () => {
+    try {
+      await navigator.clipboard.writeText(buildQualifiedFunnelText());
+      notify('Solicitud de diagnóstico copiada para enviar por WhatsApp.');
+    } catch {
+      notify('Copie manualmente su solicitud.');
+    }
+  };
+
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `fleiser_respaldo_${todayISO}.json`;
+    a.download = `e2fs_respaldo_${todayISO}.json`;
     a.click();
     URL.revokeObjectURL(url);
     notify('Respaldo JSON exportado.');
@@ -399,11 +457,11 @@ export function App() {
     ? caseById.get(selectedDossierCaseId) ?? null
     : null;
 
-  const nextSuggestedCaseNumber = `FLS-2026-${String(db.cases.length + 1).padStart(3, '0')}`;
+  const nextSuggestedCaseNumber = `E2FS-2026-${String(db.cases.length + 1).padStart(3, '0')}`;
 
   return (
     <>
-      {/* MASTHEAD EDITORIAL */}
+      {/* MASTHEAD EDITORIAL E²FS */}
       <header className="masthead">
         <div className="masthead-inner">
           <a
@@ -416,11 +474,11 @@ export function App() {
             }}
           >
             <div className="brand-monogram" aria-hidden="true">
-              F
+              E²FS
             </div>
             <div className="brand-title">
-              <strong>FLEISER</strong>
-              <span>Servicios Jurídicos Fleites Serrano · México</span>
+              <strong>Servicios Legales Fleites Serrano</strong>
+              <span>Abogado Enrique Fleites · Progreso y Mérida, Yucatán</span>
             </div>
           </a>
 
@@ -445,7 +503,7 @@ export function App() {
               onClick={() => setMode('portal')}
             >
               <Globe size={15} />
-              Calculadora Viral & Portal Firma
+              Portal Yucatán & Calculadora
             </button>
           </div>
 
@@ -487,40 +545,34 @@ export function App() {
       <main id="top" className="page-shell">
         {mode === 'portal' ? (
           /* =====================================================================
-             VISTA 1: PORTAL PÚBLICO SEO / GEO + CALCULADORA PROCESAL VIRAL
+             VISTA 1: PORTAL PÚBLICO SEO / GEO YUCATÁN + EMBUDO + CALCULADORA
              ===================================================================== */
           <>
             <section className="editorial-hero" aria-labelledby="hero-h1">
               <div className="hero-copy">
                 <span className="eyebrow">
-                  Despacho Jurídico & LegalTech · Ciudad de México y Jurisdicción Federal
+                  E²FS · Progreso, Mérida, Chelem y Chicxulub, Yucatán (Cero Litigio)
                 </span>
                 <h1 id="hero-h1">
-                  Rigor procesal, control de plazos fatales y trazabilidad jurídica verificable.
+                  Asesoría jurídica preventiva, contratos y regularización documental en Yucatán.
                 </h1>
                 <p className="hero-lead">
-                  <strong>FLEISER (Servicios Jurídicos Fleites Serrano)</strong> integra defensa
-                  estratégica en Amparo, Litigio Civil-Mercantil (CNPCF), Laboral y Corporativo con
-                  herramientas abiertas de cómputo judicial y seguimiento ejecutivo en tiempo real
-                  para clientes y abogados en México.
+                  <strong>Servicios Legales Fleites Serrano (E²FS)</strong> —dirigido por el{' '}
+                  <strong>Lic. Enrique Fleites Serrano</strong> (<em>Abogado Enrique Fleites</em>
+                  )— previene contingencias patrimoniales y empresariales mediante contratos
+                  sólidos, gestión notarial, trámites catastrales e inmobiliarios (INSEJUPY),
+                  apostilla y compliance preventivo en Yucatán y México.
                 </p>
 
                 <div className="hero-actions">
-                  <a href="#calculadora-procesal" className="btn btn-primary">
-                    <Scale size={16} />
-                    Usar Calculadora de Plazos Judiciales
+                  <a href="#embudo-diagnostico" className="btn btn-primary">
+                    <Video size={16} />
+                    Solicitar Videollamada de Diagnóstico
                   </a>
-                  <button
-                    id="btn-enter-suite-from-hero"
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => {
-                      setMode('suite');
-                      setSection('radar');
-                    }}
-                  >
-                    Abrir Radar Operativo del Despacho
-                  </button>
+                  <a href="#calculadora-procesal" className="btn btn-secondary">
+                    <Scale size={16} />
+                    Calculadora de Plazos
+                  </a>
                   <button
                     id="btn-share-firm-index"
                     type="button"
@@ -528,7 +580,7 @@ export function App() {
                     onClick={handleShareFirmDiagnostic}
                   >
                     <Share2 size={15} />
-                    Compartir Índice Procesal ({metrics.firmHealthIndex}/100)
+                    Compartir Índice E²FS ({metrics.firmHealthIndex}/100)
                   </button>
                 </div>
 
@@ -539,11 +591,11 @@ export function App() {
                   </div>
                   <div className="proof-stat">
                     <strong>{metrics.deadlineCompliancePct}%</strong>
-                    <span>Plazos críticos revisados antes de vencer (Meta ≥ 90%)</span>
+                    <span>Plazos y trámites revisados a tiempo (Meta ≥ 90%)</span>
                   </div>
                   <div className="proof-stat">
                     <strong>SHA-256</strong>
-                    <span>Huella digital probatoria en carga documental</span>
+                    <span>Certificación criptográfica local en documentos</span>
                   </div>
                 </div>
               </div>
@@ -551,16 +603,183 @@ export function App() {
               <figure className="hero-media" style={{ margin: 0 }}>
                 <img
                   src="./assets/fleiser-editorial.jpg"
-                  alt="Sala de trabajo jurídico de Servicios Jurídicos Fleites Serrano en Ciudad de México"
+                  alt="Mesa de asesoría jurídica preventiva Servicios Legales Fleites Serrano E²FS en Yucatán"
                 />
                 <figcaption className="hero-media-caption">
-                  <span>FLEISER · Servicios Jurídicos Fleites Serrano</span>
-                  <span className="mono">CDMX · PJF · TSJCDMX</span>
+                  <span>E²FS · Servicios Legales Fleites Serrano</span>
+                  <span className="mono">Progreso · Mérida · Yucatán</span>
                 </figcaption>
               </figure>
             </section>
 
-            {/* CALCULADORA PROCESAL MEXICANA VIRAL */}
+            {/* AVISO LEGAL ESTRICTO DE GIRO EXTRAJUDICIAL Y PREVENTIVO */}
+            <aside className="legal-notice-bar" role="note">
+              <strong>Alcance Profesional E²FS:</strong> Servicios jurídicos preventivos,
+              documentales, administrativos y de gestión extrajudicial.{' '}
+              <strong>No ofrecemos servicios de litigio ni representación en juicios.</strong> Los
+              actos que por ley requieren fe pública se coordinan y formalizan ante Notario
+              Público competente.
+            </aside>
+
+            {/* EMBUDO DE CONVERSIÓN COMERCIAL: GOOGLE/REDES -> WEB -> WHATSAPP -> VIDEOLLAMADA */}
+            <section
+              id="embudo-diagnostico"
+              className="sheet-panel"
+              aria-labelledby="funnel-heading"
+            >
+              <div className="section-header">
+                <div>
+                  <span className="eyebrow">
+                    Contratación Directa · Progreso, Mérida y Costa Yucateca
+                  </span>
+                  <h2 id="funnel-heading">
+                    Pre-califica tu Trámite y Agenda Videollamada por WhatsApp
+                  </h2>
+                </div>
+                <p style={{ color: 'var(--ink-muted)', fontSize: '0.84rem', maxWidth: '46ch' }}>
+                  Sin perder tiempo en traslados: envía el resumen de tu asunto para agendar
+                  videollamada, recibir propuesta comercial formal y dar seguimiento digital.
+                </p>
+              </div>
+
+              <div className="funnel-grid">
+                <div>
+                  <div className="form-grid-2">
+                    <div className="field-group span-2">
+                      <label htmlFor="funnel-service">Área o Servicio Preventivo Requerido</label>
+                      <select
+                        id="funnel-service"
+                        className="select"
+                        value={funnelService}
+                        onChange={(e) => setFunnelService(e.target.value)}
+                      >
+                        {PREVENTIVE_SERVICES.map((srv) => (
+                          <option key={srv} value={srv}>
+                            {srv}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="field-group">
+                      <label htmlFor="funnel-zone">Zona / Municipio del Trámite</label>
+                      <select
+                        id="funnel-zone"
+                        className="select"
+                        value={funnelZone}
+                        onChange={(e) => setFunnelZone(e.target.value)}
+                      >
+                        {YUCATAN_ZONES.map((z) => (
+                          <option key={z} value={z}>
+                            {z}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="field-group">
+                      <label htmlFor="funnel-name">Tu Nombre o Empresa</label>
+                      <input
+                        id="funnel-name"
+                        className="input"
+                        value={funnelName}
+                        onChange={(e) => setFunnelName(e.target.value)}
+                        placeholder="Ej. Arq. Carlos Méndez / Empresa"
+                      />
+                    </div>
+
+                    <div className="field-group span-2">
+                      <label htmlFor="funnel-note">
+                        Resumen Breve (sin enviar datos sensibles confidenciales aún)
+                      </label>
+                      <input
+                        id="funnel-note"
+                        className="input"
+                        value={funnelNote}
+                        onChange={(e) => setFunnelNote(e.target.value)}
+                        placeholder="Ej. Revisión de contrato de compraventa y cédula catastral en Progreso"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="funnel-steps-list" aria-label="Ruta de atención E²FS">
+                    <div className="funnel-step-pill">
+                      <strong>01. CAPTACIÓN</strong>
+                      Google / Redes E²FS
+                    </div>
+                    <div className="funnel-step-pill">
+                      <strong>02. FILTRO</strong>
+                      Solicitud en Web
+                    </div>
+                    <div className="funnel-step-pill">
+                      <strong>03. CONTACTO</strong>
+                      Envío a WhatsApp
+                    </div>
+                    <div className="funnel-step-pill">
+                      <strong>04. DIAGNÓSTICO</strong>
+                      Videollamada E²FS
+                    </div>
+                    <div className="funnel-step-pill">
+                      <strong>05. CIERRE</strong>
+                      Propuesta y Pago
+                    </div>
+                  </div>
+                </div>
+
+                <div className="calc-result-panel">
+                  <span className="eyebrow">Vista Previa de Solicitud Calificada</span>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+                    <strong>Servicio:</strong> {funnelService}
+                    <br />
+                    <strong>Jurisdicción:</strong> {funnelZone}
+                    {funnelName.trim() && (
+                      <>
+                        <br />
+                        <strong>Solicitante:</strong> {funnelName.trim()}
+                      </>
+                    )}
+                  </p>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                    Nota: la valoración jurídica completa, revisión documental y emisión de
+                    propuesta de honorarios se realizan durante la sesión de diagnóstico contratada.
+                  </p>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                    <button
+                      id="btn-funnel-whatsapp"
+                      type="button"
+                      className="btn btn-whatsapp"
+                      onClick={handleOpenFunnelWhatsApp}
+                    >
+                      <MessageSquare size={15} />
+                      Solicitar Videollamada por WhatsApp
+                    </button>
+                    <button
+                      id="btn-funnel-copy"
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={handleCopyFunnelText}
+                    >
+                      <Copy size={15} />
+                      Copiar Solicitud
+                    </button>
+                    <button
+                      id="btn-enter-suite-from-portal"
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => {
+                        setMode('suite');
+                        setSection('radar');
+                      }}
+                    >
+                      Ir a Suite Operativa
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* CALCULADORA PREVENTIVA MEXICANA VIRAL */}
             <JudicialCalculator
               onNotify={notify}
               onConvertDeadlineToTask={({ titulo, fechaLimite }) => {
@@ -574,47 +793,47 @@ export function App() {
               }}
             />
 
-            {/* SECCIÓN EDITORIAL GEO (Citable por Motores Generativos y Buscadores) */}
+            {/* SECCIÓN EDITORIAL GEO YUCATÁN (Citable por Motores Generativos y Buscadores) */}
             <section className="sheet-panel" aria-labelledby="geo-guide-heading">
               <div className="section-header" style={{ marginBottom: '0.5rem' }}>
                 <div>
-                  <span className="eyebrow">Guía de Referencia Procesal · México</span>
+                  <span className="eyebrow">Guía de Referencia · Progreso y Mérida, Yucatán</span>
                   <h2 id="geo-guide-heading">
-                    Criterios clave en cómputo de términos judiciales y control de expedientes
+                    Prevención jurídica, regularización inmobiliaria y certeza documental
                   </h2>
                 </div>
               </div>
 
               <div className="geo-faq-grid">
                 <article className="geo-faq-item">
-                  <h3>¿Cómo surten efectos las notificaciones en el Juicio de Amparo?</h3>
+                  <h3>¿Qué revisar antes de comprar o escriturar un inmueble en Yucatán?</h3>
                   <p>
-                    Conforme al <strong>artículo 31 de la Ley de Amparo</strong>, las notificaciones
-                    personales y por lista surten efectos al día hábil siguiente al en que se
-                    practiquen, mientras que las realizadas a autoridades responsables o por vía
-                    electrónica con acuse generado surten efectos el mismo día. El cómputo inicia al
-                    día hábil siguiente (Art. 18 y 22).
+                    Antes de entregar anticipos en <strong>Progreso, Chelem, Chicxulub o Mérida</strong>,
+                    es indispensable verificar antecedentes registrales en el{' '}
+                    <strong>INSEJUPY</strong>, libertad de gravámenes, cédula y plano catastral
+                    vigentes, uso de suelo municipal y, en zona costera, situación frente a la{' '}
+                    <strong>ZOFEMAT</strong>.
                   </p>
                 </article>
 
                 <article className="geo-faq-item">
-                  <h3>¿Qué días se excluyen como inhábiles judiciales en México?</h3>
+                  <h3>¿Cuál es la diferencia entre asesoría extrajudicial y función notarial?</h3>
                   <p>
-                    De acuerdo con el <strong>artículo 19 de la Ley de Amparo</strong>, el{' '}
-                    <strong>artículo 74 de la Ley Federal del Trabajo</strong> y los Acuerdos
-                    Generales del Pleno, se descuentan sábados y domingos, 1 de enero, 5 de febrero,
-                    21 de marzo, 1 y 5 de mayo, 14 y 16 de septiembre, 12 de octubre, 1, 2 y 20 de
-                    noviembre, 25 de diciembre y los lunes conmemorativos oficiales.
+                    <strong>Servicios Legales Fleites Serrano (E²FS)</strong> brinda asesoría
+                    preventiva, auditoría documental, redacción de contratos, integración de
+                    requisitos y coordinación de trámites ante dependencias; la fe pública y
+                    autorización de escrituras corresponden exclusivamente al{' '}
+                    <strong>Notario Público</strong> competente.
                   </p>
                 </article>
 
                 <article className="geo-faq-item">
-                  <h3>¿Por qué FLEISER certifica documentos con SHA-256 y fichas ejecutivas?</h3>
+                  <h3>¿Cómo protegen los documentos y avances del cliente en la plataforma E²FS?</h3>
                   <p>
-                    Cada promoción, acuerdo o anexo cargado en la plataforma puede sellarse
-                    localmente con una huella criptográfica <strong>SHA-256</strong> que acredita
-                    que el archivo no ha sufrido alteraciones, mientras el cliente recibe por
-                    WhatsApp fichas ejecutivas verificables sin comprometer la estrategia interna.
+                    Cada contrato, constancia o cédula cargada puede sellarse localmente con huella
+                    criptográfica <strong>SHA-256</strong> para acreditar integridad sin subir
+                    información sensible a terceros, mientras el titular recibe fichas ejecutivas
+                    verificables vía WhatsApp.
                   </p>
                 </article>
               </div>
@@ -622,10 +841,9 @@ export function App() {
           </>
         ) : (
           /* =====================================================================
-             VISTA 2: SUITE OPERATIVA COMPLETA DEL DESPACHO (MVP P1 + P2 + NOVEDADES)
+             VISTA 2: SUITE OPERATIVA COMPLETA E²FS (MVP P1 + P2 + NOVEDADES)
              ===================================================================== */
           <>
-            {/* Encabezado compacto con único H1 semántico cuando se está en modo Suite */}
             <div
               style={{
                 display: 'flex',
@@ -638,10 +856,10 @@ export function App() {
             >
               <div>
                 <span className="eyebrow">
-                  Control Procesal Integral · Fecha de Referencia {formatHumanDateMX(todayISO)}
+                  Control Documental y Preventivo E²FS · Fecha {formatHumanDateMX(todayISO)}
                 </span>
                 <h1 style={{ fontSize: '1.9rem', marginTop: '0.2rem' }}>
-                  Mesa de Control Jurídico FLEISER
+                  Mesa de Control E²FS · Servicios Legales Fleites Serrano
                 </h1>
               </div>
 
@@ -662,7 +880,7 @@ export function App() {
                   onClick={() => setHearingModalState({ open: true })}
                 >
                   <Plus size={14} />
-                  Audiencia
+                  Cita / Gestión
                 </button>
                 <button
                   id="btn-quick-doc"
@@ -739,7 +957,7 @@ export function App() {
                 >
                   <span className="nav-item-left">
                     <Calendar size={16} />
-                    Audiencias (7d)
+                    Citas y Gestiones (7d)
                   </span>
                   <span className="nav-count">{upcomingHearings7d.length}</span>
                 </button>
@@ -813,7 +1031,7 @@ export function App() {
                     {/* Tira de Indicadores Críticos para Lectura en < 30 Segundos */}
                     <div className="kpi-strip">
                       <div className="kpi-tile">
-                        <span className="kpi-tile-label">Audiencias Próximos 7 Días</span>
+                        <span className="kpi-tile-label">Citas / Gestiones Próximos 7 Días</span>
                         <strong className="kpi-tile-value">{upcomingHearings7d.length}</strong>
                         <span className="kpi-tile-foot">
                           <span className="badge badge-warn">Ventana P1 activa</span>
@@ -833,9 +1051,7 @@ export function App() {
                         >
                           {overdueTasks.length}
                         </strong>
-                        <span className="kpi-tile-foot">
-                          Auditoría 10/10 verificada
-                        </span>
+                        <span className="kpi-tile-foot">Auditoría 10/10 verificada</span>
                       </div>
 
                       <div className="kpi-tile">
@@ -851,20 +1067,18 @@ export function App() {
                         <strong className="kpi-tile-value">
                           {metrics.deadlineCompliancePct}%
                         </strong>
-                        <span className="kpi-tile-foot">
-                          Meta MVP ≥ 90% revisados
-                        </span>
+                        <span className="kpi-tile-foot">Meta MVP ≥ 90% revisados</span>
                       </div>
                     </div>
 
-                    {/* Dos Columnas del Radar: Audiencias a 7 días + Tareas Vencidas */}
+                    {/* Dos Columnas del Radar: Citas a 7 días + Tareas Vencidas */}
                     <div className="radar-two-col">
                       <section className="sheet-panel" aria-labelledby="radar-hearings-h">
                         <div className="section-header" style={{ marginBottom: '0.75rem' }}>
                           <div>
                             <span className="eyebrow">Prioridad P1 · Próximos 7 Días</span>
                             <h2 id="radar-hearings-h" style={{ fontSize: '1.35rem' }}>
-                              Audiencias Inminentes ({upcomingHearings7d.length})
+                              Citas, Firmas y Comparecencias ({upcomingHearings7d.length})
                             </h2>
                           </div>
                           <button
@@ -879,7 +1093,8 @@ export function App() {
                         <div className="alert-list">
                           {upcomingHearings7d.length === 0 ? (
                             <p style={{ color: 'var(--ink-muted)', fontSize: '0.88rem' }}>
-                              No hay audiencias programadas dentro de los próximos 7 días.
+                              No hay citas o comparecencias programadas dentro de los próximos 7
+                              días.
                             </p>
                           ) : (
                             upcomingHearings7d.map(({ hearing, daysUntil, urgencyLevel }) => {
@@ -926,7 +1141,7 @@ export function App() {
                                     <div className="alert-row-title">{hearing.tipo}</div>
                                     <div className="alert-row-meta">
                                       <span>{hearing.lugarModalidad}</span>
-                                      <span>· Comparece: {hearing.responsable}</span>
+                                      <span>· Responsable: {hearing.responsable}</span>
                                     </div>
                                   </div>
 
@@ -934,7 +1149,7 @@ export function App() {
                                     type="button"
                                     className="btn btn-secondary btn-sm"
                                     onClick={() => handleDownloadHearingICS(hearing)}
-                                    title="Exportar audiencia a Google/Apple Calendar"
+                                    title="Exportar cita a Google/Apple Calendar"
                                   >
                                     <CalendarPlus size={14} />
                                     .ics
@@ -969,7 +1184,8 @@ export function App() {
                         <div className="alert-list">
                           {overdueTasks.length === 0 ? (
                             <p style={{ color: 'var(--status-ok)', fontWeight: 600 }}>
-                              Cero tareas vencidas. Todos los términos procesales están al corriente.
+                              Cero tareas vencidas. Todos los plazos preventivos están al
+                              corriente.
                             </p>
                           ) : (
                             overdueTasks.map((task) => {
@@ -1030,7 +1246,7 @@ export function App() {
                       </section>
                     </div>
 
-                    {/* Calculadora Procesal Integrada directamente al pie del Radar */}
+                    {/* Calculadora de Plazos Integrada */}
                     <JudicialCalculator
                       onNotify={notify}
                       onConvertDeadlineToTask={({ titulo, fechaLimite }) =>
@@ -1048,8 +1264,8 @@ export function App() {
                   <section className="sheet-panel" aria-labelledby="sec-exp-h">
                     <div className="section-header">
                       <div>
-                        <span className="eyebrow">Módulo P1 · Control Procesal 360°</span>
-                        <h2 id="sec-exp-h">Expedientes Jurídicos ({filteredCases.length})</h2>
+                        <span className="eyebrow">Módulo P1 · Expedientes Preventivos 360°</span>
+                        <h2 id="sec-exp-h">Expedientes y Trámites ({filteredCases.length})</h2>
                       </div>
                       <button
                         id="btn-open-new-case"
@@ -1079,7 +1295,7 @@ export function App() {
                           id="filter-case-search"
                           className="input"
                           style={{ paddingLeft: '2rem' }}
-                          placeholder="Buscar por folio, carátula, juzgado o cliente..."
+                          placeholder="Buscar por folio, carátula, dependencia o cliente..."
                           value={caseSearch}
                           onChange={(e) => setCaseSearch(e.target.value)}
                         />
@@ -1110,13 +1326,11 @@ export function App() {
                         aria-label="Filtrar por estado"
                       >
                         <option value="ALL">Todos los estados</option>
-                        {['Activo', 'En trámite', 'En sentencia', 'Suspendido', 'Concluido'].map(
-                          (st) => (
-                            <option key={st} value={st}>
-                              {st}
-                            </option>
-                          )
-                        )}
+                        {['Activo', 'En trámite', 'Suspendido', 'Concluido'].map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
                       </select>
 
                       <select
@@ -1140,8 +1354,8 @@ export function App() {
                       <table className="ledger-table">
                         <thead>
                           <tr>
-                            <th>Folio / Judicial</th>
-                            <th>Carátula y Órgano</th>
+                            <th>Folio Interno / Trámite</th>
+                            <th>Asunto y Dependencia / Notaría</th>
                             <th>Cliente</th>
                             <th>Estado</th>
                             <th>Responsable</th>
@@ -1212,7 +1426,7 @@ export function App() {
                   <section className="sheet-panel" aria-labelledby="sec-cli-h">
                     <div className="section-header">
                       <div>
-                        <span className="eyebrow">Módulo P1 · Cartera Jurídica</span>
+                        <span className="eyebrow">Módulo P1 · Cartera Yucatán y México</span>
                         <h2 id="sec-cli-h">Directorio de Clientes ({filteredClients.length})</h2>
                       </div>
                       <button
@@ -1307,8 +1521,12 @@ export function App() {
                   <section className="sheet-panel" aria-labelledby="sec-aud-h">
                     <div className="section-header">
                       <div>
-                        <span className="eyebrow">Módulo P1 · Comparecencias y Alertas</span>
-                        <h2 id="sec-aud-h">Agenda de Audiencias ({filteredHearings.length})</h2>
+                        <span className="eyebrow">
+                          Módulo P1 · Citas, Firmas Notariales y Ventanillas
+                        </span>
+                        <h2 id="sec-aud-h">
+                          Agenda de Citas y Comparecencias ({filteredHearings.length})
+                        </h2>
                       </div>
                       <button
                         id="btn-open-new-hearing"
@@ -1317,7 +1535,7 @@ export function App() {
                         onClick={() => setHearingModalState({ open: true })}
                       >
                         <Plus size={15} />
-                        Programar Audiencia
+                        Programar Cita
                       </button>
                     </div>
 
@@ -1350,7 +1568,7 @@ export function App() {
                         <thead>
                           <tr>
                             <th>Fecha y Hora</th>
-                            <th>Audiencia</th>
+                            <th>Gestión / Cita</th>
                             <th>Expediente</th>
                             <th>Sede / Modalidad</th>
                             <th>Responsable</th>
@@ -1520,7 +1738,7 @@ export function App() {
                       <div>
                         <span className="eyebrow">Módulo P2 · Vencimientos y Seguimiento</span>
                         <h2 id="sec-tsk-h">
-                          Tareas y Términos Procesales ({filteredTasks.length})
+                          Tareas y Plazos Administrativos ({filteredTasks.length})
                         </h2>
                       </div>
                       <button
@@ -1565,7 +1783,7 @@ export function App() {
                           <tr>
                             <th>Clasificación</th>
                             <th>Fecha Límite</th>
-                            <th>Tarea / Actuación</th>
+                            <th>Tarea / Gestión</th>
                             <th>Vínculo</th>
                             <th>Prioridad y Responsable</th>
                             <th>Acción</th>
@@ -1713,14 +1931,14 @@ export function App() {
                         </strong>
                         <span className="kpi-tile-foot">
                           {metrics.totalClients} cli · {metrics.totalCases} exp ·{' '}
-                          {metrics.totalHearings} aud · {metrics.totalDocuments} doc ·{' '}
+                          {metrics.totalHearings} citas · {metrics.totalDocuments} doc ·{' '}
                           {metrics.totalTasks} tar
                         </span>
                       </div>
                     </div>
 
                     <h3 style={{ fontSize: '1.25rem', marginBottom: '0.85rem' }}>
-                      Checklist Oficial de Validación con Usuarios (Abogados, Auxiliares y Producto)
+                      Checklist Oficial de Validación Operativa (E²FS)
                     </h3>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
@@ -1764,17 +1982,25 @@ export function App() {
 
         <footer className="editorial-footer">
           <div>
-            <strong>FLEISER · Servicios Jurídicos Fleites Serrano</strong> · Suite LegalTech &
-            Calculadora Procesal México
+            <strong>E²FS · Servicios Legales Fleites Serrano</strong> · Abogado Enrique Fleites ·
+            Progreso y Mérida, Yucatán (Asesoría Preventiva y Extrajudicial — Sin Litigio)
           </div>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <a
+              href="https://servicioslegalesfleitesserrano.blogspot.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit' }}
+            >
+              Blog Oficial
+            </a>
             <a href="./llms.txt" style={{ color: 'inherit' }}>
               GEO / llms.txt
             </a>
             <a href="./sitemap.xml" style={{ color: 'inherit' }}>
               Sitemap XML
             </a>
-            <span>Reglas Firestore RBAC v2 Verificadas</span>
+            <span>TikTok @abogadofleitesserrano</span>
           </div>
         </footer>
       </main>

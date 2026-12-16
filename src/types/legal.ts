@@ -23,14 +23,16 @@ export interface Client {
 }
 
 export type LegalMatter =
-  | 'Civil'
-  | 'Mercantil'
-  | 'Laboral'
-  | 'Familiar'
-  | 'Amparo'
-  | 'Penal'
+  | 'Inmobiliario'
+  | 'Notarial'
   | 'Corporativo'
-  | 'Administrativo';
+  | 'Civil'
+  | 'Familiar'
+  | 'Laboral'
+  | 'Administrativo'
+  | 'Mercantil'
+  | 'Amparo'
+  | 'Penal';
 
 export type CaseStatus =
   | 'Activo'
@@ -44,9 +46,9 @@ export interface LegalCase {
   clienteId: string;
   caratula: string;
   numeroInterno: string;
-  expedienteJudicial: string;
+  expedienteJudicial: string; // Folio registral / catastral / administrativo o notarial
   materia: LegalMatter;
-  juzgado: string;
+  juzgado: string; // Dependencia, Registro, Catastro o Notaría coordinada
   estado: CaseStatus;
   responsable: string;
   fechaAlta: string; // YYYY-MM-DD
@@ -60,7 +62,7 @@ export interface LegalCase {
 export interface Hearing {
   id: string;
   expedienteId: string;
-  tipo: string;
+  tipo: string; // Cita, firma notarial, comparecencia administrativa o videollamada
   fecha: string; // YYYY-MM-DD
   hora: string; // HH:mm
   lugarModalidad: string;
@@ -73,14 +75,14 @@ export interface Hearing {
 }
 
 export type DocumentType =
-  | 'Demanda / Escrito Inicial'
-  | 'Contestación'
-  | 'Promoción / Escrito'
-  | 'Acuerdo Judicial'
-  | 'Prueba Documental'
-  | 'Poder / Identificación'
-  | 'Amparo / Suspensión'
-  | 'Sentencia / Laudo';
+  | 'Contrato / Convenio'
+  | 'Gestión Notarial / Escritura'
+  | 'Cédula / Plano Catastral (INSEJUPY)'
+  | 'Apostilla / Legalización'
+  | 'Permiso de Viaje para Menores'
+  | 'Compliance / Laboral Preventivo'
+  | 'Acta / Documento Corporativo'
+  | 'Dictamen Jurídico Preventivo';
 
 export interface LegalDocument {
   id: string;

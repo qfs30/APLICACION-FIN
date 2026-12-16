@@ -19,40 +19,43 @@ export const FLEISER_STAFF: StaffMember[] = [
     id: 'staff-efs',
     name: 'Lic. Enrique Fleites Serrano',
     role: 'admin',
-    roleLabel: 'Socio Director',
-    specialty: 'Litigio Estratégico, Amparo y Corporativo',
-    cedulaProfesional: 'Céd. Prof. Federal · FLEISER',
-    email: 'direccion@fleiser.mx',
+    roleLabel: 'Titular · Servicios Legales Fleites Serrano (E²FS)',
+    specialty:
+      'Asesoría Preventiva, Contratos, Gestión Notarial y Regularización Inmobiliaria en Yucatán',
+    cedulaProfesional: 'Servicios Legales Fleites Serrano · E²FS',
+    email: 'contacto@fleitesserrano.mx',
   },
   {
     id: 'staff-vmr',
-    name: 'Lic. Valeria Mendoza Ríos',
+    name: 'Mtra. Valeria Mendoza Ríos',
     role: 'abogado',
-    roleLabel: 'Abogada Titular',
-    specialty: 'Derecho Civil, Mercantil y Familiar (CNPCF)',
-    cedulaProfesional: 'Céd. Prof. 11489203',
-    email: 'vmendoza@fleiser.mx',
+    roleLabel: 'Colaboradora Jurídica Extrajudicial',
+    specialty: 'Contratos Civiles, Convenios Familiares y Permisos de Viaje para Menores',
+    cedulaProfesional: 'Área Civil y Familiar Preventiva',
+    email: 'contratos@fleitesserrano.mx',
   },
   {
     id: 'staff-rcs',
     name: 'Lic. Rodrigo Castañeda Solís',
     role: 'abogado',
-    roleLabel: 'Abogado Titular',
-    specialty: 'Amparo, Administrativo y Laboral',
-    cedulaProfesional: 'Céd. Prof. 10938471',
-    email: 'rcastaneda@fleiser.mx',
+    roleLabel: 'Colaborador Jurídico Corporativo',
+    specialty: 'Trámites Administrativos, Compliance Laboral Empresarial y Gestión ZOFEMAT',
+    cedulaProfesional: 'Área Corporativa y Administrativa',
+    email: 'corporativo@fleitesserrano.mx',
   },
   {
     id: 'staff-shg',
     name: 'Aux. Sofía Herrera Guzmán',
     role: 'auxiliar',
-    roleLabel: 'Auxiliar Jurídica',
-    specialty: 'Oficialía de Partes, Control Documental y Cómputos',
-    cedulaProfesional: 'Pasante en Derecho · UNAM',
-    email: 'oficialia@fleiser.mx',
+    roleLabel: 'Auxiliar Documental y Catastral',
+    specialty: 'Integración Documental, INSEJUPY, Apostilla y Copias Certificadas',
+    cedulaProfesional: 'Gestión Documental y Oficialía Administrativa',
+    email: 'documental@fleitesserrano.mx',
   },
 ];
 
+// Datos ficticios de prueba ambientados en Progreso, Mérida, costa yucateca y Cancún
+// (Cero información real de clientes o proyectos privados del usuario)
 const CLIENT_SEEDS: Array<{
   name: string;
   idDoc: string;
@@ -61,161 +64,162 @@ const CLIENT_SEEDS: Array<{
   address: string;
 }> = [
   {
-    name: 'Grupo Industrial Bajío S.A. de C.V.',
-    idDoc: 'RFC: GIB1408229K1',
-    phone: '+52 55 5281 4401',
-    email: 'juridico@grupobajio.com.mx',
-    address: 'Av. Paseo de la Reforma 296, Piso 14, Juárez, Cuauhtémoc, CDMX',
+    name: 'Desarrolladora Costera Montejo S.A. de C.V.',
+    idDoc: 'RFC: DCM1904128A1',
+    phone: '+52 999 944 1201',
+    email: 'direccion@costeramontejo.example',
+    address: 'Prolongación Paseo de Montejo 412, Gonzalo Guerrero, Mérida, Yucatán',
   },
   {
-    name: 'Inmobiliaria Pedregal del Sur S.A.P.I. de C.V.',
-    idDoc: 'RFC: IPS180315H42',
-    phone: '+52 55 5616 8920',
-    email: 'direccion@pedregalsur.mx',
-    address: 'Periférico Sur 4124, Jardines del Pedregal, Álvaro Obregón, CDMX',
+    name: 'Operadora Marítima de Yucalpetén S.A. de C.V.',
+    idDoc: 'RFC: OMY170823K42',
+    phone: '+52 969 935 4480',
+    email: 'administracion@maritimayucalpeten.example',
+    address: 'Puerto de Abrigo de Yucalpetén Lote 14, Progreso, Yucatán',
   },
   {
-    name: 'Alejandro Montemayor Villarreal',
-    idDoc: 'RFC: MOVA8204197L3',
-    phone: '+52 81 8342 9910',
-    email: 'a.montemayor@mtycapital.mx',
-    address: 'Av. Lázaro Cárdenas 2400, Valle Oriente, San Pedro Garza García, N.L.',
+    name: 'Inmobiliaria Brisas de Chelem S.A.P.I. de C.V.',
+    idDoc: 'RFC: IBC210115M73',
+    phone: '+52 999 928 7310',
+    email: 'contratos@brisaschelem.example',
+    address: 'Calle 17 por 88, Comisaría de Chelem, Progreso, Yucatán',
   },
   {
-    name: 'Comercializadora Agropecuaria Altos de Jalisco S.A. de C.V.',
-    idDoc: 'RFC: CAA110907M88',
-    phone: '+52 33 3615 7204',
-    email: 'contratos@agroaltos.mx',
-    address: 'Av. Américas 1545, Providencia, Guadalajara, Jal.',
+    name: 'Andrés Felipe Pech Escalante',
+    idDoc: 'RFC: PEEA8407197H2',
+    phone: '+52 969 102 3319',
+    email: 'apechescalante@correo.example',
+    address: 'Calle 80 No. 142, Centro, Progreso, Yucatán',
   },
   {
-    name: 'Dra. Mariana Elizondo Castellanos',
-    idDoc: 'CURP: EICM870912MDFRRL09',
-    phone: '+52 55 5543 1189',
-    email: 'melizondo.med@gmail.com',
-    address: 'Calle Dakota 204, Nápoles, Benito Juárez, CDMX',
+    name: 'Hotel Boutique Arrecife Chicxulub S. de R.L.',
+    idDoc: 'RFC: HBA200309T91',
+    phone: '+52 999 941 6605',
+    email: 'gerencia@arrecifechicxulub.example',
+    address: 'Calle 19 No. 210, Chicxulub Puerto, Progreso, Yucatán',
   },
   {
-    name: 'Transportes Logísticos del Centro S.A. de C.V.',
-    idDoc: 'RFC: TLC150630P19',
-    phone: '+52 442 218 6530',
-    email: 'legal@tlcentro.com.mx',
-    address: 'Blvd. Bernardo Quintana 7001, Centro Sur, Querétaro, Qro.',
+    name: 'Servicios Logísticos del Mayab S.A. de C.V.',
+    idDoc: 'RFC: SLM160930P14',
+    phone: '+52 999 981 2450',
+    email: 'compliance@logisticamayab.example',
+    address: 'Anillo Periférico Poniente Km 38, Mérida, Yucatán',
   },
   {
-    name: 'Carlos Eduardo Trevilla Santibáñez',
-    idDoc: 'RFC: TESC791103AB4',
-    phone: '+52 55 5202 7731',
-    email: 'ctrevilla@arquitecturatrevilla.mx',
-    address: 'Emilio Castelar 135, Polanco IV Secc, Miguel Hidalgo, CDMX',
+    name: 'Dra. Carolina Beatriz Canto Soberanis',
+    idDoc: 'CURP: CASC880514MYNRL04',
+    phone: '+52 999 920 8841',
+    email: 'carolina.canto@correo.example',
+    address: 'Calle 60 Norte No. 318, Alcalá Martín, Mérida, Yucatán',
   },
   {
-    name: 'Laboratorios BioFarma Mexicana S.A. de C.V.',
-    idDoc: 'RFC: LBM090218T54',
-    phone: '+52 55 5488 3012',
-    email: 'cumplimiento@biofarmamx.com',
-    address: 'Calz. de Tlalpan 3280, Sta. Úrsula Coapa, Coyoacán, CDMX',
+    name: 'Constructora Residencial Conkal S.A. de C.V.',
+    idDoc: 'RFC: CRC181120E55',
+    phone: '+52 999 948 3102',
+    email: 'escrituras@residencialconkal.example',
+    address: 'Carretera Mérida–Motul Km 7.5, Conkal, Yucatán',
   },
   {
-    name: 'Fernanda Gabriela Orozco Peñaloza',
-    idDoc: 'CURP: OOPF910524MDFNRA02',
-    phone: '+52 222 249 8301',
-    email: 'fer.orozco.p@outlook.com',
-    address: 'Av. Juárez 2318, La Paz, Puebla, Pue.',
+    name: 'María Guadalupe Dzib Cetina',
+    idDoc: 'CURP: DICM910218MYCTN07',
+    phone: '+52 998 884 1920',
+    email: 'mg.dzib@correo.example',
+    address: 'Av. Bonampak SM 6, Cancún, Quintana Roo',
   },
   {
-    name: 'Desarrollos Hoteleros Riviera Maya S.A. de C.V.',
-    idDoc: 'RFC: DHR161108Q77',
-    phone: '+52 998 881 4500',
-    email: 'consejeria@dhriviera.mx',
-    address: 'Blvd. Kukulcán Km 12.5, Zona Hotelera, Cancún, Q. Roo',
+    name: 'Comercializadora Portuaria Peninsular S.A. de C.V.',
+    idDoc: 'RFC: CPP150618Q32',
+    phone: '+52 969 934 7120',
+    email: 'operaciones@portuariapeninsular.example',
+    address: 'Calle 31 No. 184, Colonia Ismael García, Progreso, Yucatán',
   },
   {
-    name: 'Ing. Héctor Manuel Saldívar Cárdenas',
-    idDoc: 'RFC: SACH750814KJ9',
-    phone: '+52 55 5661 9045',
-    email: 'hsaldivar@ingenieriasc.mx',
-    address: 'Av. Insurgentes Sur 1602, Crédito Constructor, Benito Juárez, CDMX',
+    name: 'Arq. Fernando José Evia Cámara',
+    idDoc: 'RFC: EICF790922L18',
+    phone: '+52 999 926 5514',
+    email: 'fevia@estudioarquitectura.example',
+    address: 'Av. García Lavín 280, San Ramón Norte, Mérida, Yucatán',
   },
   {
-    name: 'Financiera PyME Impulso Nacional S.A.P.I. de C.V. SOFOM E.N.R.',
-    idDoc: 'RFC: FPI190125V61',
-    phone: '+52 55 5093 2214',
-    email: 'recuperacion@impulsonacional.mx',
-    address: 'Av. Santa Fe 495, Cruz Manca, Cuajimalpa, CDMX',
+    name: 'Grupo Gastronómico Paseo del Mar S.A. de C.V.',
+    idDoc: 'RFC: GGP210704V88',
+    phone: '+52 969 935 9012',
+    email: 'rh@paseodelmar.example',
+    address: 'Malecón Tradicional Calle 19 No. 98, Progreso, Yucatán',
   },
   {
-    name: 'Patricia Eugenia Robledo Madrigal',
-    idDoc: 'CURP: ROMP840219MDFBTR05',
-    phone: '+52 55 5554 6128',
-    email: 'patricia.robledo@coyoacanarte.mx',
-    address: 'Francisco Sosa 148, Del Carmen, Coyoacán, CDMX',
+    name: 'Claudia Patricia Novelo Gamboa',
+    idDoc: 'CURP: NOGC831204MYNMB02',
+    phone: '+52 999 943 0917',
+    email: 'claudia.novelo@correo.example',
+    address: 'Calle 45 No. 402, Fracc. Las Américas, Mérida, Yucatán',
   },
   {
-    name: 'Constructora y Urbanizadora Anáhuac S.A. de C.V.',
-    idDoc: 'RFC: CUA120719L33',
-    phone: '+52 55 5395 4870',
-    email: 'licitaciones@urbanizadora-anahuac.mx',
-    address: 'Blvd. Manuel Ávila Camacho 191, Polanco I Secc, Miguel Hidalgo, CDMX',
+    name: 'Parque Industrial Umán Sur S.A.P.I. de C.V.',
+    idDoc: 'RFC: PIU140227B64',
+    phone: '+52 999 919 4200',
+    email: 'legal@umansur.example',
+    address: 'Carretera Mérida–Umán Km 14, Umán, Yucatán',
   },
   {
-    name: 'Jorge Alberto Domínguez Alarcón',
-    idDoc: 'RFC: DOAJ881201P92',
-    phone: '+52 55 5709 3340',
-    email: 'jadominguez@comercioexterior.mx',
-    address: 'Ámsterdam 212, Hipódromo Condesa, Cuauhtémoc, CDMX',
+    name: 'Ricardo Antonio Solís Balam',
+    idDoc: 'RFC: SOBR860111N45',
+    phone: '+52 998 892 3140',
+    email: 'ricardo.solis@correo.example',
+    address: 'Av. Huayacán Km 4, Cancún, Quintana Roo',
   },
   {
-    name: 'Tecnologías Cloud FinTech México S.A.P.I. de C.V.',
-    idDoc: 'RFC: TCF210409W10',
-    phone: '+52 55 4162 8890',
-    email: 'legal@cloudfintech.mx',
-    address: 'Av. Chapultepec 480, Roma Norte, Cuauhtémoc, CDMX',
+    name: 'Plataforma Digital Kukulcán Tech S.A.P.I. de C.V.',
+    idDoc: 'RFC: PDK220519W20',
+    phone: '+52 999 412 8809',
+    email: 'corporativo@kukulcantech.example',
+    address: 'Torre Vía Montejo Piso 6, Mérida, Yucatán',
   },
   {
-    name: 'Beatriz Adriana Villaseñor Zúñiga',
-    idDoc: 'CURP: VIZB800730MDFLLN01',
-    phone: '+52 33 3826 1905',
-    email: 'b.villasenor@notariaconsultora.mx',
-    address: 'Av. Vallarta 2440, Arcos Vallarta, Guadalajara, Jal.',
+    name: 'Elena del Rosario Alcocer Pacheco',
+    idDoc: 'CURP: AOPE800825MYNLC09',
+    phone: '+52 969 935 1844',
+    email: 'elena.alcocer@correo.example',
+    address: 'Calle 27 No. 119, Nueva Yucalpetén, Progreso, Yucatán',
   },
   {
-    name: 'Alimentos Procesados del Norte S.A. de C.V.',
-    idDoc: 'RFC: APN130514E26',
-    phone: '+52 81 8150 6400',
-    email: 'juridico@alimentosdelnorte.mx',
-    address: 'Av. Constitución 1884 Pte., Obispado, Monterrey, N.L.',
+    name: 'Agroexportadora Cítricos del Sur S.A. de C.V.',
+    idDoc: 'RFC: ACS130310E71',
+    phone: '+52 999 951 6408',
+    email: 'contratos@citricossur.example',
+    address: 'Calle 21 No. 89, Colonia México, Mérida, Yucatán',
   },
   {
-    name: 'Roberto Carlos Ibáñez Monroy',
-    idDoc: 'RFC: IAMR9003156H8',
-    phone: '+52 55 5687 2219',
-    email: 'ribanez@consultoriapatrimonial.mx',
-    address: 'Cerrada de Altavista 42, San Ángel Inn, Álvaro Obregón, CDMX',
+    name: 'Mauricio Javier Loria Castillo',
+    idDoc: 'RFC: LOCM900607R12',
+    phone: '+52 999 924 1190',
+    email: 'mloria@patrimoniopeninsular.example',
+    address: 'Calle 15 No. 214, Temozón Norte, Mérida, Yucatán',
   },
   {
-    name: 'Distribuidora Médica Hospitalaria S.A. de C.V.',
-    idDoc: 'RFC: DMH170829R45',
-    phone: '+52 55 5264 9180',
-    email: 'regulatorio@dmhospitalaria.mx',
-    address: 'Durango 243, Roma Norte, Cuauhtémoc, CDMX',
+    name: 'Clínica Integral Salud Peninsular S.C.',
+    idDoc: 'RFC: CIS190814T33',
+    phone: '+52 999 925 7710',
+    email: 'direccion@saludpeninsular.example',
+    address: 'Av. Colón 502, García Ginerés, Mérida, Yucatán',
   },
   {
-    name: 'Lucía Montserrat Cuevas Aguilera',
-    idDoc: 'CURP: CUAL931011MDFGTS07',
-    phone: '+52 55 5523 7490',
-    email: 'lucia.cuevas@disenoeditorial.mx',
-    address: 'Orizaba 101, Roma Norte, Cuauhtémoc, CDMX',
+    name: 'Sofía Alejandra Sabido Cruz',
+    idDoc: 'CURP: SACS940412MYNBD05',
+    phone: '+52 969 104 5220',
+    email: 'sofia.sabido@correo.example',
+    address: 'Calle 14 No. 76, Chuburná Puerto, Progreso, Yucatán',
   },
   {
-    name: 'Energía Solar Sustentable del Bajío S.A. de C.V.',
-    idDoc: 'RFC: ESS200211B73',
-    phone: '+52 477 717 9022',
-    email: 'permisos@energiasolarbajio.mx',
-    address: 'Blvd. Adolfo López Mateos 2510, León, Gto.',
+    name: 'Energía Limpia del Golfo S.A. de C.V.',
+    idDoc: 'RFC: ELG201003H66',
+    phone: '+52 999 942 8130',
+    email: 'tramites@energiadelgolfo.example',
+    address: 'Paseo de Montejo 498, Centro, Mérida, Yucatán',
   },
 ];
 
+// 100% Servicios Jurídicos Preventivos, Extrajudiciales, Notariales, Documentales y Catastrales (Cero Litigio)
 const CASE_TEMPLATES: Array<{
   caratula: string;
   materia: LegalMatter;
@@ -225,142 +229,143 @@ const CASE_TEMPLATES: Array<{
   intakeSec: number;
 }> = [
   {
-    caratula: 'Juicio Ejecutivo Mercantil — Cobro de Pagarés Serie A y Medidas Cautelares',
-    materia: 'Mercantil',
-    juzgado: 'Juzgado 14° Civil de Proceso Oral CDMX',
+    caratula: 'Regularización Catastral, Cédula Vigente y Plano Topográfico INSEJUPY',
+    materia: 'Inmobiliario',
+    juzgado: 'INSEJUPY Yucatán / Dirección de Catastro Municipal de Progreso',
     estado: 'Activo',
-    judicialNo: '842/2026',
+    judicialNo: 'INSE-2026-842',
     intakeSec: 94,
   },
   {
-    caratula: 'Amparo Indirecto vs. Aseguramiento Inmobiliario y Bloqueo Registral',
-    materia: 'Amparo',
-    juzgado: 'Juzgado 6° de Distrito en Materia Administrativa en la CDMX',
+    caratula: 'Gestión Notarial de Compraventa de Predio Urbano y Cancelación de Gravamen',
+    materia: 'Notarial',
+    juzgado: 'Notaría Pública en Mérida (Coordinación Extrajudicial y Certificados)',
     estado: 'Activo',
-    judicialNo: '1419/2026-III',
+    judicialNo: 'NOT-2026-419',
     intakeSec: 112,
   },
   {
-    caratula: 'Rescisión de Contrato de Arrendamiento Comercial y Desocupación',
+    caratula: 'Elaboración de Contrato de Arrendamiento Habitacional y Comercial Blindado',
     materia: 'Civil',
-    juzgado: 'Juzgado 28° de lo Civil de Proceso Escrito TSJCDMX',
+    juzgado: 'Asesoría Extrajudicial y Firma con Ratificación Preventiva E²FS',
     estado: 'En trámite',
-    judicialNo: '517/2026',
+    judicialNo: 'CONT-2026-517',
     intakeSec: 88,
   },
   {
-    caratula: 'Incumplimiento de Suministro Agroindustrial y Pena Convencional',
-    materia: 'Mercantil',
-    juzgado: 'Juzgado 3° Mercantil del Primer Partido Judicial de Jalisco',
+    caratula: 'Auditoría Legal Preventiva y Paquete de Contratos Individuales de Trabajo (LFT)',
+    materia: 'Laboral',
+    juzgado: 'Cumplimiento Preventivo Interno / Reglamento Interior de Trabajo',
     estado: 'Activo',
-    judicialNo: '1104/2026',
+    judicialNo: 'LAB-2026-104',
     intakeSec: 126,
   },
   {
-    caratula: 'Juicio Sucesorio Testamentario y Adjudicación de Bienes Inmuebles',
+    caratula: 'Gestión de Permiso de Viaje para Menor al Extranjero y Cotejo Documental',
     materia: 'Familiar',
-    juzgado: 'Juzgado 9° de lo Familiar TSJCDMX',
+    juzgado: 'Notaría Pública / Secretaría de Relaciones Exteriores (Trámite Consular)',
     estado: 'En trámite',
-    judicialNo: '391/2026',
+    judicialNo: 'FAM-2026-391',
     intakeSec: 105,
   },
   {
-    caratula: 'Amparo Directo contra Sentencia Definitiva de Segunda Instancia Mercantil',
-    materia: 'Amparo',
-    juzgado: 'Décimo Primer Tribunal Colegiado en Materia Civil del Primer Circuito',
-    estado: 'En sentencia',
-    judicialNo: 'D.C. 628/2026',
+    caratula: 'Constitución Societaria, Pacto de Socios y Actas de Asamblea Ordinaria',
+    materia: 'Corporativo',
+    juzgado: 'Notaría Pública / Registro Público de Comercio de Yucatán',
+    estado: 'Activo',
+    judicialNo: 'CORP-2026-628',
     intakeSec: 148,
   },
   {
-    caratula: 'Defensa Patronal en Procedimiento Ordinario Laboral por Despido',
-    materia: 'Laboral',
-    juzgado: 'Tribunal Laboral de Asuntos Individuales en la CDMX, Sede Sur',
+    caratula: 'Trámite de Concesión ZOFEMAT, Derechos Federales y Renovación de Zona Costera',
+    materia: 'Administrativo',
+    juzgado: 'SEMARNAT / Dirección de ZOFEMAT H. Ayuntamiento de Progreso',
     estado: 'Activo',
-    judicialNo: '274/2026',
+    judicialNo: 'ZOF-2026-274',
     intakeSec: 98,
   },
   {
-    caratula: 'Nulidad de Resolución Administrativa y Multa COFEPRIS',
+    caratula: 'Apostilla Estatal de Actas del Registro Civil y Legalización Consular',
     materia: 'Administrativo',
-    juzgado: 'Octava Sala Regional Metropolitana del TFJA',
+    juzgado: 'Secretaría General de Gobierno del Estado de Yucatán / SRE',
     estado: 'Activo',
-    judicialNo: '18920/26-17-08-4',
+    judicialNo: 'APOS-2026-920',
     intakeSec: 134,
   },
   {
-    caratula: 'Guarda, Custodia y Régimen de Convivencias (Oral Familiar CNPCF)',
-    materia: 'Familiar',
-    juzgado: 'Juzgado 4° Familiar de Proceso Oral CDMX',
+    caratula: 'Revisión de Promesa de Compraventa Inmobiliaria y Estudio de Libertad de Gravamen',
+    materia: 'Inmobiliario',
+    juzgado: 'INSEJUPY — Registro Público de la Propiedad de Yucatán',
     estado: 'Activo',
-    judicialNo: '715/2026',
+    judicialNo: 'INSE-2026-715',
     intakeSec: 119,
   },
   {
-    caratula: 'Reestructura Societaria, Pacto de Accionistas y Gobierno Corporativo',
+    caratula: 'Gobierno Corporativo, Poderes Generales y Registro de Marca ante el IMPI',
     materia: 'Corporativo',
-    juzgado: 'Correduría Pública No. 42 CDMX / Registro Público de Comercio',
+    juzgado: 'Notaría Pública / Instituto Mexicano de la Propiedad Industrial',
     estado: 'En trámite',
-    judicialNo: 'CORP-019/26',
+    judicialNo: 'CORP-2026-019',
     intakeSec: 76,
   },
   {
-    caratula: 'Ejecución de Garantía Hipotecaria Industrial sobre Nave Logística',
-    materia: 'Civil',
-    juzgado: 'Juzgado 21° de lo Civil TSJCDMX',
+    caratula: 'Convenio Extrajudicial de Terminación Laboral y Finiquito Ratificado',
+    materia: 'Laboral',
+    juzgado: 'Centro de Conciliación Laboral del Estado de Yucatán (Gestión Preventiva)',
     estado: 'Activo',
-    judicialNo: '963/2026',
+    judicialNo: 'CONC-2026-963',
     intakeSec: 141,
   },
   {
-    caratula: 'Juicio Oral Mercantil — Recuperación de Cartera PyME Lote IV',
+    caratula: 'Contrato Mercantil de Suministro, Confidencialidad (NDA) y Garantías',
     materia: 'Mercantil',
-    juzgado: 'Juzgado 7° Civil de Proceso Oral CDMX',
+    juzgado: 'Asesoría Corporativa Extrajudicial E²FS · Mérida, Yucatán',
     estado: 'Activo',
-    judicialNo: '1285/2026',
+    judicialNo: 'MERC-2026-285',
     intakeSec: 83,
   },
   {
-    caratula: 'Otorgamiento y Firma de Escritura Pública de Compraventa en Coyoacán',
-    materia: 'Civil',
-    juzgado: 'Juzgado 35° de lo Civil TSJCDMX',
-    estado: 'En sentencia',
-    judicialNo: '204/2026',
+    caratula: 'Obtención de Copias Certificadas, Rectificación Administrativa y Aviso Catastral',
+    materia: 'Notarial',
+    juzgado: 'Archivo Notarial del Estado de Yucatán / Catastro Mérida',
+    estado: 'En trámite',
+    judicialNo: 'ARCH-2026-204',
     intakeSec: 109,
   },
   {
-    caratula: 'Inconformidad en Licitación de Obra Pública e Indemnización',
+    caratula: 'Licencia Municipal de Funcionamiento, Uso de Suelo y Protección Civil Comercial',
     materia: 'Administrativo',
-    juzgado: 'Décima Sala Regional Metropolitana del TFJA',
+    juzgado: 'Ventanilla Única Municipal de Mérida / Progreso',
     estado: 'En trámite',
-    judicialNo: '22410/26-17-10-1',
-    intakeSec: 195, // >180s intentionally to keep metric realistic (~90% under 3m)
+    judicialNo: 'MUN-2026-410',
+    intakeSec: 195, // >180s intencional para mantener métrica realista (~93.8% < 3m)
   },
   {
-    caratula: 'Amparo Indirecto contra Congelamiento de Cuentas Bancarias (UIF)',
-    materia: 'Amparo',
-    juzgado: 'Juzgado 11° de Distrito en Materia Administrativa en la CDMX',
+    caratula: 'Protocolo Patrimonial Familiar, Testamento y Donación en Gestión Notarial',
+    materia: 'Familiar',
+    juzgado: 'Notaría Pública de Yucatán (Coordinación Documental Previa)',
     estado: 'Activo',
-    judicialNo: '1750/2026-II',
+    judicialNo: 'PAT-2026-750',
     intakeSec: 102,
   },
   {
-    caratula: 'Protección de Propiedad Intelectual, Software y Contratos SaaS',
+    caratula: 'Revisión Preventiva de Contratos SaaS, Aviso de Privacidad (LFPDPPP) y Términos',
     materia: 'Corporativo',
-    juzgado: 'IMPI / Dirección Divisional de Protección a la Propiedad Intelectual',
+    juzgado: 'Consultoría Digital y Compliance · Servicios Legales Fleites Serrano',
     estado: 'En trámite',
-    judicialNo: 'P.C. 442/2026',
+    judicialNo: 'DIG-2026-442',
     intakeSec: 91,
   },
 ];
 
 /**
- * Construye una base de datos semilla de nivel producción que cumple y supera la carga de prueba del README:
+ * Base de datos semilla de nivel producción ambientada en Yucatán (100% preventiva/extrajudicial)
+ * que cumple y supera la carga de prueba del README:
  * - 22 Clientes (>= 20)
  * - 32 Expedientes (>= 30)
- * - 18 Audiencias (>= 15, con alertas distribuidas en los próximos 7 días)
+ * - 18 Citas / Comparecencias (>= 15, con 8 en los próximos 7 días)
  * - 28 Documentos (>= 25)
- * - 44 Tareas (>= 40, con pendientes, completadas y vencidas deterministas)
+ * - 44 Tareas (>= 40, con pendientes, completadas y 5 vencidas deterministas)
  */
 export function buildSeedDatabase(todayISO: string = formatLocalISODate()): FleiserDatabase {
   const clients: Client[] = CLIENT_SEEDS.map((seed, idx) => ({
@@ -375,27 +380,21 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
     createdBy: FLEISER_STAFF[idx % 3].name,
   }));
 
-  // 32 Expedientes
+  // 32 Expedientes preventivos / extrajudiciales
   const cases: LegalCase[] = Array.from({ length: 32 }, (_, idx) => {
     const tpl = CASE_TEMPLATES[idx % CASE_TEMPLATES.length];
     const client = clients[idx % clients.length];
-    const lawyer = FLEISER_STAFF[idx % 3]; // Socio o Abogados Titulares
-    const suffix = idx >= CASE_TEMPLATES.length ? ' (Segundo Cuaderno / Incidente)' : '';
-    const intakeSec = idx === 27 ? 210 : tpl.intakeSec; // 30 of 32 under 180s = 93.8% (>= 80% MVP goal)
-    const statusPool: CaseStatus[] = [
-      tpl.estado,
-      'Activo',
-      'En trámite',
-      'En sentencia',
-      'Concluido',
-    ];
-    const estado = idx >= 29 ? 'Concluido' : idx === 25 ? 'Suspendido' : statusPool[0];
+    const lawyer = FLEISER_STAFF[idx % 3];
+    const suffix = idx >= CASE_TEMPLATES.length ? ' (Segunda Etapa / Seguimiento)' : '';
+    const intakeSec = idx === 27 ? 210 : tpl.intakeSec; // 30/32 < 180s = 93.8% (>= 80% MVP goal)
+    const estado: CaseStatus =
+      idx >= 29 ? 'Concluido' : idx === 25 ? 'Suspendido' : tpl.estado;
 
     return {
       id: `exp-${String(idx + 1).padStart(3, '0')}`,
       clienteId: client.id,
       caratula: `${tpl.caratula}${suffix}`,
-      numeroInterno: `FLS-2026-${String(idx + 1).padStart(3, '0')}`,
+      numeroInterno: `E2FS-2026-${String(idx + 1).padStart(3, '0')}`,
       expedienteJudicial: `${tpl.judicialNo}${idx >= 16 ? '-B' : ''}`,
       materia: tpl.materia,
       juzgado: tpl.juzgado,
@@ -403,37 +402,37 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
       responsable: lawyer.name,
       fechaAlta: addCalendarDays(todayISO, -(48 - idx)),
       tiempoAltaSegundos: intakeSec,
-      publicShareToken: `VERIF-FLS-${String(104820 + idx * 37)}`,
+      publicShareToken: `VERIF-E2FS-${String(104820 + idx * 37)}`,
       createdAt: addCalendarDays(todayISO, -(48 - idx)),
       updatedAt: addCalendarDays(todayISO, -(idx % 6)),
       createdBy: lawyer.name,
     };
   });
 
-  // 18 Audiencias: 8 dentro de los próximos 7 días (0..7), 6 futuras (>7 días), 4 celebradas (<0 días)
+  // 18 Citas, Firmas Notariales y Comparecencias Administrativas: 8 dentro de los próximos 7 días (0..7)
   const hearingOffsets = [
-    0, 1, 1, 2, 3, 5, 6, 7, // 8 audiencias críticas en ventana de 7 días
-    9, 11, 14, 18, 21, 26, // 6 audiencias futuras programadas
-    -2, -5, -9, -14, // 4 audiencias recientes
+    0, 1, 1, 2, 3, 5, 6, 7, // 8 citas críticas en ventana de 7 días
+    9, 11, 14, 18, 21, 26, // 6 citas futuras
+    -2, -5, -9, -14, // 4 citas concluidas recientes
   ];
   const hearingTypes = [
-    'Audiencia Constitucional y Alegatos',
-    'Audiencia Preliminar de Depuración Procesal (Oral Mercantil)',
-    'Audiencia Incidental de Suspensión Definitiva',
-    'Audiencia de Juicio y Desahogo de Confesional',
-    'Audiencia de Conciliación Prejudicial Obligatoria',
-    'Audiencia Inicial sobre Medidas Provisionales (CNPCF)',
-    'Comparecencia de Ratificación de Convenio Judicial',
-    'Audiencia de Vista y Citación para Sentencia',
-    'Junta de Herederos y Lectura de Inventario',
+    'Cita de Firma de Escritura en Notaría (Coordinación Extrajudicial)',
+    'Videollamada de Diagnóstico Jurídico Preventivo',
+    'Comparecencia Administrativa ante Catastro Municipal de Progreso',
+    'Revisión de Folio y Certificados en Ventanilla INSEJUPY Mérida',
+    'Entrega de Documentación Apostillada y Copias Certificadas',
+    'Mesa de Revisión Contractual y Firma de Convenio Bilateral',
+    'Trámite de Ratificación de Convenio ante Centro de Conciliación',
+    'Cotejo de Documentación para Permiso de Viaje de Menor',
+    'Verificación de Expediente ZOFEMAT y Derechos Federales',
   ];
   const hearingVenues = [
-    'Sala 4 Oralidad Mercantil · Niños Héroes 132, CDMX (Presencial)',
-    'Videoconferencia CISCO Webex · PJF Juzgado 6° de Distrito',
-    'Juzgado 11° de Distrito en Materia Administrativa · Periférico Sur 1950',
-    'Tribunal Laboral Sede Sur · Sala B de Oralidad',
-    'Centro Federal de Conciliación y Registro Laboral (Remota)',
-    'Juzgado 4° Familiar Oral · Av. Juárez 8, Piso 7, CDMX',
+    'Videollamada Ejecutiva Google Meet · Servicios Legales Fleites Serrano (E²FS)',
+    'Notaría Pública · Zona Norte Mérida, Yucatán (Presencial)',
+    'Ventanilla INSEJUPY · Calle 90 s/n, Bojórquez, Mérida, Yucatán',
+    'Dirección de Catastro y ZOFEMAT · Palacio Municipal, Progreso, Yucatán',
+    'Secretaría General de Gobierno de Yucatán · Dirección de Apostilla, Mérida',
+    'Despacho E²FS · Atención Previa Cita, Progreso / Mérida, Yucatán',
   ];
 
   const hearings: Hearing[] = hearingOffsets.map((offset, idx) => {
@@ -450,34 +449,34 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
       revisadaAntesVencimiento: idx !== 7, // 17/18 = 94.4% revisadas
       notas:
         offset <= 7 && offset >= 0
-          ? 'Expediente físico y carpeta digital sincronizados; testigos e identificación verificados.'
-          : 'Programada en agenda judicial central del despacho.',
+          ? 'Identificaciones vigentes, recibos de derechos y carpeta documental verificados.'
+          : 'Agendada en calendario operativo de Servicios Legales Fleites Serrano.',
       createdAt: addCalendarDays(todayISO, -15),
       updatedAt: todayISO,
       createdBy: exp.responsable,
     };
   });
 
-  // 28 Documentos con huella SHA-256
+  // 28 Documentos Preventivos / Extrajudiciales con huella SHA-256
   const docTypes: DocumentType[] = [
-    'Demanda / Escrito Inicial',
-    'Poder / Identificación',
-    'Acuerdo Judicial',
-    'Amparo / Suspensión',
-    'Prueba Documental',
-    'Contestación',
-    'Promoción / Escrito',
-    'Sentencia / Laudo',
+    'Contrato / Convenio',
+    'Gestión Notarial / Escritura',
+    'Cédula / Plano Catastral (INSEJUPY)',
+    'Apostilla / Legalización',
+    'Permiso de Viaje para Menores',
+    'Compliance / Laboral Preventivo',
+    'Acta / Documento Corporativo',
+    'Dictamen Jurídico Preventivo',
   ];
   const docDescriptions = [
-    'Escrito inicial de demanda con acuse electrónico de Oficialía de Partes Común.',
-    'Testimonio Notarial de Poder General para Pleitos y Cobranzas No. 48,912.',
-    'Auto admisorio y orden de emplazamiento publicado en Boletín Judicial.',
-    'Incidente de suspensión con concesión de suspensión provisional.',
-    'Estado de cuenta certificado y pagarés seriados digitalizados en alta resolución.',
-    'Contestación de demanda y oposición de excepciones procesales.',
-    'Desahogo de prevención dentro del término legal de 3 días hábiles.',
-    'Proyecto y copia certificada de resolución interlocutoria favorable.',
+    'Proyecto final de contrato revisado con cláusulas de garantía y jurisdicción en Yucatán.',
+    'Certificado de libertad de gravamen y antecedente registral verificado ante INSEJUPY.',
+    'Cédula catastral actualizada y plano georreferenciado del Catastro Municipal de Progreso.',
+    'Constancia de apostilla estatal y copias certificadas digitalizadas en alta resolución.',
+    'Formato autorizado y anexos de identificación para permiso de viaje de menor.',
+    'Paquete preventivo de contrato individual de trabajo, recibos y reglamento interno (LFT).',
+    'Acta protocolizada y actualización de poderes corporativos para gestión bancaria.',
+    'Dictamen jurídico preventivo sobre situación documental, riesgos y ruta de regularización.',
   ];
 
   const documents: LegalDocument[] = Array.from({ length: 28 }, (_, idx) => {
@@ -494,33 +493,32 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
       fecha: addCalendarDays(todayISO, -(28 - idx)),
       descripcion: docDescriptions[idx % docDescriptions.length],
       responsableCarga: uploader,
-      nombreArchivo: `${exp.numeroInterno}_Anexo_${String(idx + 1).padStart(2, '0')}.pdf`,
+      nombreArchivo: `${exp.numeroInterno}_Doc_${String(idx + 1).padStart(2, '0')}.pdf`,
       tamanoBytes: 245000 + (idx % 9) * 182400,
       sha256: fakeHash,
-      urlReferencia: `expedientes/${exp.numeroInterno}/anexo-${idx + 1}.pdf`,
+      urlReferencia: `expedientes/${exp.numeroInterno}/documento-${idx + 1}.pdf`,
       createdAt: addCalendarDays(todayISO, -(28 - idx)),
       updatedAt: addCalendarDays(todayISO, -(28 - idx)),
       createdBy: uploader,
     };
   });
 
-  // 44 Tareas:
+  // 44 Tareas Preventivas y Plazos Administrativos:
   // - 5 Vencidas deterministas (fechaLimite < todayISO y estado !== 'Completada')
-  // - 21 Pendientes / En progreso futuras o para hoy
+  // - 21 Pendientes / En progreso
   // - 18 Completadas
-  // Cumplimiento de revisión >= 93% (>= 90% meta MVP)
   const taskTitles = [
-    'Presentar promoción de desahogo de vista en Oficialía Electrónica PJF',
-    'Verificar publicación de acuerdo en Boletín Judicial CDMX',
-    'Preparar pliego de posiciones y cuestionario para prueba confesional',
-    'Solicitar copias certificadas de suspensión definitiva en Juzgado de Distrito',
-    'Enviar reporte ejecutivo de avance quincenal al cliente corporativo',
-    'Revisar cálculo de intereses moratorios y liquidación de sentencia',
-    'Recabar firma autógrafa en escrito de expresión de agravios',
-    'Inscribir embargo precautorio ante el Registro Público de la Propiedad',
-    'Integrar carpeta de pruebas supervenientes y acuse CFDI',
-    'Validar vigencia de FIEL / e.firma para promoción en Portal de Servicios en Línea',
-    'Elaborar convenio de confidencialidad y transacción judicial',
+    'Ingresar solicitud de actualización de cédula y plano catastral en Progreso',
+    'Recoger certificado de libertad de gravamen vigente en INSEJUPY Mérida',
+    'Enviar borrador final de contrato mercantil para visto bueno del cliente',
+    'Validar comprobante de pago de derechos estatales y federales (ZOFEMAT)',
+    'Remitir reporte ejecutivo de avance quincenal al cliente por WhatsApp',
+    'Confirmar horario de firma de escritura con la Notaría Pública asignada',
+    'Integrar identificaciones vigentes y actas para apostilla en SGG Yucatán',
+    'Completar auditoría preventiva de contratos laborales y expedientes de personal',
+    'Verificar vigencia de aviso preventivo registral antes de su vencimiento',
+    'Preparar paquete documental completo para permiso de viaje de menor',
+    'Elaborar convenio de confidencialidad y propuesta de honorarios profesionales',
   ];
 
   const tasks: LegalTask[] = Array.from({ length: 44 }, (_, idx) => {
@@ -529,17 +527,14 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
     let prioridad: TaskPriority = 'Media';
 
     if (idx < 5) {
-      // 5 Vencidas críticas para que el abogado las identifique en < 30s
       estado = idx % 2 === 0 ? 'Pendiente' : 'En progreso';
       offsetDays = -(idx + 1);
       prioridad = 'Alta';
     } else if (idx < 26) {
-      // 21 Pendientes o En progreso vigentes (hoy .. +16 días)
       estado = idx % 3 === 0 ? 'En progreso' : 'Pendiente';
       offsetDays = (idx - 5) % 14;
       prioridad = offsetDays <= 2 ? 'Alta' : offsetDays <= 6 ? 'Media' : 'Baja';
     } else {
-      // 18 Completadas
       estado = 'Completada';
       offsetDays = -((idx - 24) % 18);
       prioridad = idx % 2 === 0 ? 'Alta' : 'Media';
@@ -549,7 +544,7 @@ export function buildSeedDatabase(todayISO: string = formatLocalISODate()): Flei
     const exp = cases[idx % cases.length];
     const cli = clients[idx % clients.length];
     const staff = FLEISER_STAFF[idx % FLEISER_STAFF.length];
-    const revisada = idx !== 2 && idx !== 4; // 42/44 revisadas -> >93% total compliance
+    const revisada = idx !== 2 && idx !== 4;
 
     return {
       id: `tsk-${String(idx + 1).padStart(3, '0')}`,

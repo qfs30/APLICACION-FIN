@@ -1,31 +1,31 @@
 :root {
-  /* Paleta Editorial Travertino, Obsidiana y Bronce Notarial (HSL curado) */
-  --bg-canvas: hsl(38, 28%, 95.5%);
-  --bg-sheet: hsl(40, 35%, 98.8%);
-  --bg-elevated: hsl(38, 22%, 93%);
-  --bg-obsidian: hsl(214, 34%, 12%);
-  --bg-obsidian-soft: hsl(214, 28%, 17%);
+  /* Paleta Corporativa E²FS · Azul Pavo, Pizarra y Blanco Notarial (Cero Amarillo / Cero Dorado) */
+  --bg-canvas: hsl(202, 28%, 96.5%);
+  --bg-sheet: hsl(0, 0%, 100%);
+  --bg-elevated: hsl(202, 24%, 92%);
+  --bg-obsidian: hsl(201, 68%, 13%);
+  --bg-obsidian-soft: hsl(200, 62%, 18%);
 
-  --ink-primary: hsl(215, 34%, 12%);
-  --ink-secondary: hsl(215, 16%, 32%);
-  --ink-muted: hsl(215, 11%, 46%);
-  --ink-on-dark: hsl(38, 30%, 95%);
-  --ink-on-dark-muted: hsl(38, 15%, 74%);
+  --ink-primary: hsl(205, 42%, 12%);
+  --ink-secondary: hsl(205, 22%, 29%);
+  --ink-muted: hsl(204, 14%, 45%);
+  --ink-on-dark: hsl(198, 32%, 96%);
+  --ink-on-dark-muted: hsl(198, 22%, 78%);
 
-  --accent-bronze: hsl(33, 56%, 35%);
-  --accent-bronze-hover: hsl(33, 62%, 29%);
-  --accent-bronze-tint: hsla(33, 56%, 35%, 0.1);
-  --accent-brass: hsl(36, 52%, 58%);
+  --accent-bronze: hsl(196, 84%, 29%);
+  --accent-bronze-hover: hsl(196, 88%, 23%);
+  --accent-bronze-tint: hsla(196, 84%, 29%, 0.11);
+  --accent-brass: hsl(193, 74%, 64%);
 
-  --status-ok: hsl(156, 54%, 25%);
-  --status-ok-bg: hsla(156, 54%, 25%, 0.1);
-  --status-warn: hsl(31, 82%, 35%);
-  --status-warn-bg: hsla(31, 82%, 35%, 0.12);
-  --status-critical: hsl(3, 68%, 42%);
-  --status-critical-bg: hsla(3, 68%, 42%, 0.11);
+  --status-ok: hsl(160, 62%, 25%);
+  --status-ok-bg: hsla(160, 62%, 25%, 0.1);
+  --status-warn: hsl(208, 72%, 34%);
+  --status-warn-bg: hsla(208, 72%, 34%, 0.12);
+  --status-critical: hsl(355, 68%, 44%);
+  --status-critical-bg: hsla(355, 68%, 44%, 0.11);
 
-  --line-subtle: hsla(215, 28%, 14%, 0.11);
-  --line-strong: hsla(215, 28%, 14%, 0.22);
+  --line-subtle: hsla(204, 34%, 16%, 0.11);
+  --line-strong: hsla(204, 34%, 16%, 0.22);
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -35,36 +35,36 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  --shadow-sheet: 0 1px 2px hsla(215, 30%, 12%, 0.04), 0 8px 24px -6px hsla(34, 25%, 18%, 0.07);
-  --shadow-float: 0 18px 48px -12px hsla(215, 35%, 10%, 0.22);
+  --shadow-sheet: 0 1px 2px hsla(204, 42%, 12%, 0.05), 0 8px 24px -6px hsla(201, 48%, 16%, 0.08);
+  --shadow-float: 0 18px 48px -12px hsla(201, 56%, 10%, 0.24);
 }
 
 [data-theme='dark'] {
-  --bg-canvas: hsl(215, 26%, 9.5%);
-  --bg-sheet: hsl(215, 23%, 13%);
-  --bg-elevated: hsl(215, 20%, 17%);
-  --bg-obsidian: hsl(215, 30%, 7%);
-  --bg-obsidian-soft: hsl(215, 24%, 12%);
+  --bg-canvas: hsl(204, 36%, 9%);
+  --bg-sheet: hsl(203, 32%, 13%);
+  --bg-elevated: hsl(202, 28%, 17.5%);
+  --bg-obsidian: hsl(202, 46%, 7%);
+  --bg-obsidian-soft: hsl(201, 38%, 12%);
 
-  --ink-primary: hsl(38, 28%, 94%);
-  --ink-secondary: hsl(38, 14%, 76%);
-  --ink-muted: hsl(215, 12%, 60%);
+  --ink-primary: hsl(198, 28%, 95%);
+  --ink-secondary: hsl(198, 18%, 78%);
+  --ink-muted: hsl(202, 14%, 62%);
 
-  --accent-bronze: hsl(36, 56%, 60%);
-  --accent-bronze-hover: hsl(36, 64%, 68%);
-  --accent-bronze-tint: hsla(36, 56%, 60%, 0.14);
+  --accent-bronze: hsl(193, 74%, 56%);
+  --accent-bronze-hover: hsl(193, 82%, 64%);
+  --accent-bronze-tint: hsla(193, 74%, 56%, 0.15);
 
-  --status-ok: hsl(154, 52%, 56%);
-  --status-ok-bg: hsla(154, 52%, 56%, 0.14);
-  --status-warn: hsl(35, 86%, 62%);
-  --status-warn-bg: hsla(35, 86%, 62%, 0.15);
-  --status-critical: hsl(3, 78%, 66%);
-  --status-critical-bg: hsla(3, 78%, 66%, 0.16);
+  --status-ok: hsl(158, 56%, 56%);
+  --status-ok-bg: hsla(158, 56%, 56%, 0.15);
+  --status-warn: hsl(198, 82%, 62%);
+  --status-warn-bg: hsla(198, 82%, 62%, 0.15);
+  --status-critical: hsl(355, 76%, 66%);
+  --status-critical-bg: hsla(355, 76%, 66%, 0.16);
 
-  --line-subtle: hsla(38, 25%, 88%, 0.11);
-  --line-strong: hsla(38, 25%, 88%, 0.22);
+  --line-subtle: hsla(198, 30%, 88%, 0.12);
+  --line-strong: hsla(198, 30%, 88%, 0.24);
 
-  --shadow-sheet: 0 2px 6px hsla(215, 40%, 4%, 0.35), 0 12px 28px -8px hsla(215, 45%, 3%, 0.45);
+  --shadow-sheet: 0 2px 6px hsla(204, 45%, 4%, 0.35), 0 12px 28px -8px hsla(204, 50%, 3%, 0.45);
 }
 
 *,
@@ -86,10 +86,10 @@ body {
   line-height: 1.55;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  /* Sutil textura táctil de papel algodón sin cuadrículas artificiales */
+  /* Sutil luminancia costera Azul Pavo sin cuadrículas ni tonos amarillos */
   background-image: radial-gradient(
     circle at 18% 12%,
-    hsla(35, 45%, 72%, 0.12) 0%,
+    hsla(196, 68%, 48%, 0.08) 0%,
     transparent 52%
   );
 }
@@ -163,17 +163,18 @@ textarea {
 }
 
 .brand-monogram {
-  width: 38px;
+  width: 48px;
   height: 38px;
   border-radius: 8px;
   background: var(--bg-obsidian);
-  color: var(--accent-brass);
+  color: var(--ink-on-dark);
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.25rem;
-  box-shadow: inset 0 0 0 1px hsla(36, 52%, 58%, 0.28);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 0 0 1px hsla(193, 74%, 64%, 0.38);
 }
 
 .brand-title {
@@ -414,8 +415,8 @@ textarea {
   position: absolute;
   inset: auto 0 0 0;
   padding: 0.85rem 1.1rem;
-  background: linear-gradient(to top, hsla(215, 36%, 9%, 0.88), transparent);
-  color: hsl(38, 30%, 94%);
+  background: linear-gradient(to top, hsla(201, 68%, 11%, 0.9), transparent);
+  color: hsl(198, 32%, 96%);
   font-size: 0.78rem;
   display: flex;
   justify-content: space-between;
@@ -984,6 +985,47 @@ textarea {
   color: var(--ink-secondary);
 }
 
+/* Embudo de Diagnóstico y Contratación (Google/Redes -> Web -> WhatsApp -> Videollamada) */
+.funnel-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.funnel-steps-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+.funnel-step-pill {
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+
+.funnel-step-pill strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-bronze);
+  margin-bottom: 0.15rem;
+}
+
+.legal-notice-bar {
+  padding: 0.9rem 1.15rem;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-bronze);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+}
+
 .editorial-footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
@@ -1001,8 +1043,13 @@ textarea {
 @media (max-width: 1040px) {
   .editorial-hero,
   .calc-grid,
-  .radar-two-col {
+  .radar-two-col,
+  .funnel-grid {
     grid-template-columns: 1fr;
+  }
+
+  .funnel-steps-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .workspace-layout {

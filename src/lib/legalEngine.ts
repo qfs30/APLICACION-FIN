@@ -20,7 +20,7 @@ const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_REGEX = /^\d{2}:\d{2}$/;
 
 /**
- * Formats a local Date into YYYY-MM-DD without UTC drift.
+ * Formatea una fecha local como YYYY-MM-DD sin desfase UTC.
  */
 export function formatLocalISODate(date: Date = new Date()): string {
   const year = date.getFullYear();
@@ -95,7 +95,7 @@ export function validateClient(
 }
 
 /**
- * P1 - Validación estricta de Expedientes
+ * P1 - Validación estricta de Expedientes y Trámites
  */
 export function validateCase(
   input: Pick<
@@ -115,23 +115,23 @@ export function validateCase(
     errors.numeroInterno = 'El número interno de control es obligatorio.';
   }
   if (!(input.estado || '').trim()) {
-    errors.estado = 'Seleccione el estado procesal actual.';
+    errors.estado = 'Seleccione el estado actual del trámite o expediente.';
   }
   if ((input.responsable || '').trim().length < 2) {
-    errors.responsable = 'Asigne un abogado o responsable titular.';
+    errors.responsable = 'Asigne un responsable titular del asunto.';
   }
   if (!ISO_DATE_REGEX.test((input.fechaAlta || '').trim())) {
     errors.fechaAlta = 'La fecha de alta es obligatoria (AAAA-MM-DD).';
   }
   if (!(input.materia || '').trim()) {
-    errors.materia = 'Seleccione la materia jurídica.';
+    errors.materia = 'Seleccione la materia o área de gestión.';
   }
 
   return { valid: Object.keys(errors).length === 0, errors };
 }
 
 /**
- * P1 - Validación estricta de Audiencias
+ * P1 - Validación estricta de Citas / Comparecencias / Audiencias
  */
 export function validateHearing(
   input: Pick<
@@ -142,10 +142,10 @@ export function validateHearing(
   const errors: Record<string, string> = {};
 
   if (!(input.expedienteId || '').trim()) {
-    errors.expedienteId = 'Debe asociar la audiencia a un expediente.';
+    errors.expedienteId = 'Debe asociar la cita o comparecencia a un expediente.';
   }
   if ((input.tipo || '').trim().length < 3) {
-    errors.tipo = 'Especifique el tipo de audiencia (ej. Inicial, Constitucional).';
+    errors.tipo = 'Especifique el tipo de gestión, firma o comparecencia.';
   }
   if (!ISO_DATE_REGEX.test((input.fecha || '').trim())) {
     errors.fecha = 'Ingrese una fecha válida (AAAA-MM-DD).';
@@ -154,10 +154,10 @@ export function validateHearing(
     errors.hora = 'Ingrese una hora válida (HH:mm).';
   }
   if ((input.lugarModalidad || '').trim().length < 3) {
-    errors.lugarModalidad = 'Indique el juzgado, sala o modalidad de videoconferencia.';
+    errors.lugarModalidad = 'Indique la sede, notaría, dependencia o modalidad remota.';
   }
   if ((input.responsable || '').trim().length < 2) {
-    errors.responsable = 'Indique el abogado responsable de comparecer.';
+    errors.responsable = 'Indique el responsable asignado a la cita o comparecencia.';
   }
 
   return { valid: Object.keys(errors).length === 0, errors };
@@ -184,7 +184,7 @@ export function validateDocument(
     errors.fecha = 'La fecha del documento es obligatoria.';
   }
   if ((input.descripcion || '').trim().length < 4) {
-    errors.descripcion = 'Agregue una descripción clara del documento o promoción.';
+    errors.descripcion = 'Agregue una descripción clara del instrumento o documento.';
   }
   if ((input.responsableCarga || '').trim().length < 2) {
     errors.responsableCarga = 'Indique el responsable de la carga documental.';
@@ -211,7 +211,7 @@ export function validateTask(
     errors.vinculoId = 'Seleccione el expediente o cliente vinculado.';
   }
   if ((input.titulo || '').trim().length < 3) {
-    errors.titulo = 'Describa la tarea o término procesal a cumplir.';
+    errors.titulo = 'Describa la gestión o término administrativo a cumplir.';
   }
   if ((input.responsable || '').trim().length < 2) {
     errors.responsable = 'Asigne un responsable.';
@@ -251,7 +251,7 @@ export function getTaskComputedBucket(
 }
 
 /**
- * P1 - Avisos de audiencias próximas dentro de los siguientes 7 días (inclusive hoy .. hoy + 7).
+ * P1 - Avisos de citas y audiencias/comparecencias próximas dentro de los siguientes 7 días (hoy .. hoy + 7).
  */
 export function getUpcomingHearings(
   hearings: Hearing[],
@@ -389,11 +389,11 @@ export function computeMvpMetrics(
 }
 
 /**
- * Calendario de días inhábiles judiciales de México (Art. 19 Ley de Amparo, Art. 74 LFT y Acuerdo General PJF).
+ * Calendario de días inhábiles oficiales en México (Art. 74 LFT y Art. 19 Ley de Amparo).
  */
 function nthMondayOfMonth(year: number, monthZeroIndexed: number, nth: number): string {
   const first = new Date(year, monthZeroIndexed, 1, 12, 0, 0);
-  const dayOfWeek = first.getDay(); // 0 Sun, 1 Mon
+  const dayOfWeek = first.getDay();
   const offset = (1 - dayOfWeek + 7) % 7;
   const day = 1 + offset + (nth - 1) * 7;
   return formatLocalISODate(new Date(year, monthZeroIndexed, day, 12, 0, 0));
@@ -402,38 +402,37 @@ function nthMondayOfMonth(year: number, monthZeroIndexed: number, nth: number): 
 export function getMexicanJudicialHolidayReason(iso: string): string | null {
   const dt = parseISODateLocal(iso);
   const dow = dt.getDay();
-  if (dow === 0) return 'Domingo (inhábil judicial — Art. 19 Ley de Amparo)';
-  if (dow === 6) return 'Sábado (inhábil judicial — Art. 19 Ley de Amparo)';
+  if (dow === 0) return 'Domingo (inhábil oficial)';
+  if (dow === 6) return 'Sábado (inhábil oficial)';
 
   const year = dt.getFullYear();
   const mmdd = iso.slice(5);
 
   const fixedHolidays: Record<string, string> = {
-    '01-01': '1 de enero — Año Nuevo (Art. 19 Ley de Amparo / Art. 74 LFT)',
+    '01-01': '1 de enero — Año Nuevo (Art. 74 LFT / Art. 19 Ley de Amparo)',
     '02-05': '5 de febrero — Aniversario de la Constitución (Art. 19 Ley de Amparo)',
     '03-21': '21 de marzo — Natalicio de Benito Juárez (Art. 19 Ley de Amparo)',
-    '05-01': '1 de mayo — Día del Trabajo (Art. 19 Ley de Amparo / Art. 74 LFT)',
-    '05-05': '5 de mayo — Batalla de Puebla (Art. 19 Ley de Amparo)',
-    '09-14': '14 de septiembre — Inhábil judicial (Art. 19 Ley de Amparo)',
-    '09-16': '16 de septiembre — Independencia de México (Art. 19 Ley de Amparo)',
-    '10-12': '12 de octubre — Día inhábil judicial (Art. 19 Ley de Amparo)',
-    '11-01': '1 de noviembre — Acuerdo General PJF (Día de Muertos)',
-    '11-02': '2 de noviembre — Acuerdo General PJF (Día de Muertos)',
+    '05-01': '1 de mayo — Día del Trabajo (Art. 74 LFT / Art. 19 Ley de Amparo)',
+    '05-05': '5 de mayo — Conmemoración Batalla de Puebla (Art. 19 Ley de Amparo)',
+    '09-14': '14 de septiembre — Inhábil oficial calendario federal (Art. 19 Ley de Amparo)',
+    '09-16': '16 de septiembre — Independencia de México (Art. 74 LFT / Art. 19 Ley de Amparo)',
+    '10-12': '12 de octubre — Día inhábil calendario federal (Art. 19 Ley de Amparo)',
+    '11-01': '1 de noviembre — Inhábil administrativo / PJF',
+    '11-02': '2 de noviembre — Inhábil administrativo / PJF',
     '11-20': '20 de noviembre — Revolución Mexicana (Art. 19 Ley de Amparo)',
-    '12-25': '25 de diciembre — Navidad (Art. 19 Ley de Amparo / Art. 74 LFT)',
+    '12-25': '25 de diciembre — Navidad (Art. 74 LFT / Art. 19 Ley de Amparo)',
   };
 
   if (fixedHolidays[mmdd]) return fixedHolidays[mmdd];
 
-  // Lunes puente oficiales (Art. 74 LFT / Acuerdo General PJF)
   if (iso === nthMondayOfMonth(year, 1, 1)) {
-    return 'Primer lunes de febrero — Conmemoración Constitucional (Art. 74 LFT / PJF)';
+    return 'Primer lunes de febrero — Conmemoración Constitucional (Art. 74 LFT)';
   }
   if (iso === nthMondayOfMonth(year, 2, 3)) {
-    return 'Tercer lunes de marzo — Natalicio de Benito Juárez (Art. 74 LFT / PJF)';
+    return 'Tercer lunes de marzo — Natalicio de Benito Juárez (Art. 74 LFT)';
   }
   if (iso === nthMondayOfMonth(year, 10, 3)) {
-    return 'Tercer lunes de noviembre — Conmemoración Revolución Mexicana (Art. 74 LFT / PJF)';
+    return 'Tercer lunes de noviembre — Conmemoración Revolución Mexicana (Art. 74 LFT)';
   }
 
   return null;
@@ -456,8 +455,8 @@ function nextWorkingJudicialDay(
 }
 
 /**
- * Calculadora Procesal Mexicana Viral:
- * Determina fecha en que surte efectos, inicio del cómputo y vencimiento fatal.
+ * Calculadora de Plazos Administrativos, Registrales y Contractuales (México y Yucatán):
+ * Determina fecha en que surte efectos, inicio del cómputo y fecha límite.
  */
 export function calculateMexicanJudicialDeadline(params: {
   fechaNotificacion: string;
@@ -481,25 +480,26 @@ export function calculateMexicanJudicialDeadline(params: {
     }
     const fechaVencimientoFatal = diasComputados[diasComputados.length - 1];
     const fundamentoLegal =
-      'Cómputo en días naturales conforme a plazo convencional/estatutario aplicable.';
-    const resumenEjecutivo = `Notificación: ${formatHumanDateMX(
+      'Cómputo en días naturales conforme a plazo contractual, notarial o administrativo aplicable.';
+    const resumenEjecutivo = `Notificación/Inicio: ${formatHumanDateMX(
       params.fechaNotificacion
     )} · Surte efectos: ${formatHumanDateMX(
       fechaSurteEfectos
-    )} · Vencimiento fatal (${diasTermino} días naturales): ${formatHumanDateMX(
+    )} · Fecha límite (${diasTermino} días naturales): ${formatHumanDateMX(
       fechaVencimientoFatal
     )}.`;
     const whatsappShareText = [
-      '⚖️ *CÓMPUTO PROCESAL CERTIFICADO · FLEISER*',
-      params.materiaLabel ? `Materia / Trámite: *${params.materiaLabel}*` : '',
-      `• Notificación: ${formatHumanDateMX(params.fechaNotificacion)}`,
+      '📋 *CÓMPUTO DE PLAZO PREVENTIVO · E²FS*',
+      '*Servicios Legales Fleites Serrano · Abogado Enrique Fleites*',
+      params.materiaLabel ? `Trámite / Acto: *${params.materiaLabel}*` : '',
+      `• Notificación / Inicio: ${formatHumanDateMX(params.fechaNotificacion)}`,
       `• Surte efectos: ${formatHumanDateMX(fechaSurteEfectos)}`,
-      `• Inicio del término: ${formatHumanDateMX(fechaInicioComputo)}`,
-      `• *VENCIMIENTO FATAL (${diasTermino} días naturales): ${formatHumanDateMX(
+      `• Día 1 del cómputo: ${formatHumanDateMX(fechaInicioComputo)}`,
+      `• *FECHA LÍMITE (${diasTermino} días naturales): ${formatHumanDateMX(
         fechaVencimientoFatal
       )}*`,
       '',
-      'Calculado con FLEISER · Servicios Jurídicos Fleites Serrano',
+      'Progreso y Mérida, Yucatán · Calculado en E²FS',
     ]
       .filter(Boolean)
       .join('\n');
@@ -520,7 +520,7 @@ export function calculateMexicanJudicialDeadline(params: {
     };
   }
 
-  // Días hábiles judiciales mexicanos
+  // Días hábiles administrativos / registrales / legales en México
   const fechaNotifHabil = nextWorkingJudicialDay(params.fechaNotificacion, true, excluded);
   const fechaSurteEfectos =
     params.regimenSurtimiento === 'mismo_dia'
@@ -546,32 +546,33 @@ export function calculateMexicanJudicialDeadline(params: {
   const fechaVencimientoFatal = diasComputados[diasComputados.length - 1];
   const fundamentoLegal =
     params.regimenSurtimiento === 'dia_siguiente'
-      ? 'Arts. 18, 19, 22 y 31 fracc. I de la Ley de Amparo / Regla general CNPCF y Código de Comercio (surte efectos al día hábil siguiente; cómputo en días hábiles judiciales).'
-      : 'Arts. 19 y 31 fraccs. II-III Ley de Amparo / Art. 747 Ley Federal del Trabajo (surte efectos el mismo día hábil; cómputo desde el día hábil siguiente).';
+      ? 'Regla general en días hábiles (surte efectos al día hábil siguiente; excluye sábados, domingos y días de descanso obligatorio del Art. 74 LFT y calendario oficial federal).'
+      : 'Surte efectos el mismo día hábil (cómputo desde el día hábil siguiente, excluyendo fines de semana y días inhábiles oficiales del Art. 74 LFT y calendario oficial federal).';
 
-  const resumenEjecutivo = `Notificación: ${formatHumanDateMX(
+  const resumenEjecutivo = `Fecha base: ${formatHumanDateMX(
     params.fechaNotificacion
   )} · Surte efectos: ${formatHumanDateMX(
     fechaSurteEfectos
   )} · Inicio: ${formatHumanDateMX(
     fechaInicioComputo
-  )} · Vencimiento fatal (${diasTermino} días hábiles): ${formatHumanDateMX(
+  )} · Fecha límite (${diasTermino} días hábiles): ${formatHumanDateMX(
     fechaVencimientoFatal
   )}.`;
 
   const whatsappShareText = [
-    '⚖️ *CÓMPUTO DE TÉRMINO JUDICIAL · FLEISER*',
-    params.materiaLabel ? `Trámite: *${params.materiaLabel}*` : '',
-    `• Fecha de notificación: ${formatHumanDateMX(params.fechaNotificacion)}`,
+    '📋 *CÓMPUTO DE PLAZO EN DÍAS HÁBILES · E²FS*',
+    '*Servicios Legales Fleites Serrano · Abogado Enrique Fleites*',
+    params.materiaLabel ? `Trámite / Gestión: *${params.materiaLabel}*` : '',
+    `• Fecha de notificación o ingreso: ${formatHumanDateMX(params.fechaNotificacion)}`,
     `• Surte efectos: ${formatHumanDateMX(fechaSurteEfectos)}`,
     `• Día 1 del cómputo: ${formatHumanDateMX(fechaInicioComputo)}`,
     `• Días inhábiles descontados: ${excluded.length}`,
-    `• 🚨 *VENCIMIENTO FATAL (${diasTermino} días hábiles): ${formatHumanDateMX(
+    `• 📌 *FECHA LÍMITE (${diasTermino} días hábiles): ${formatHumanDateMX(
       fechaVencimientoFatal
-    )} (23:59 hrs)*`,
-    `Fundamento: ${fundamentoLegal}`,
+    )}*`,
+    `Referencia: ${fundamentoLegal}`,
     '',
-    'Generado en FLEISER · Servicios Jurídicos Fleites Serrano',
+    'E²FS · Progreso y Mérida, Yucatán (Asesoría preventiva y gestión extrajudicial)',
   ]
     .filter(Boolean)
     .join('\n');
@@ -604,33 +605,36 @@ export function buildWhatsAppClientReport(params: {
 }): string {
   const { legalCase, client, nextHearing, pendingTasksCount, documentsCount } = params;
   const lines = [
-    '🏛️ *REPORTE EJECUTIVO DE EXPEDIENTE*',
-    '*FLEISER · Servicios Jurídicos Fleites Serrano*',
+    '🏛️ *REPORTE EJECUTIVO DE EXPEDIENTE · E²FS*',
+    '*Servicios Legales Fleites Serrano · Abogado Enrique Fleites*',
+    '_Progreso y Mérida, Yucatán_',
     '────────────────────',
     `📁 *Folio Interno:* ${legalCase.numeroInterno}`,
-    legalCase.expedienteJudicial ? `⚖️ *Expediente Judicial:* ${legalCase.expedienteJudicial}` : '',
+    legalCase.expedienteJudicial
+      ? `🗂️ *Referencia / Folio de Trámite:* ${legalCase.expedienteJudicial}`
+      : '',
     `👤 *Titular:* ${client?.nombreCompleto ?? 'Cliente registrado'}`,
     `📌 *Asunto:* ${legalCase.caratula}`,
-    `🏛️ *Materia / Órgano:* ${legalCase.materia}${
+    `🏛️ *Área / Dependencia:* ${legalCase.materia}${
       legalCase.juzgado ? ` · ${legalCase.juzgado}` : ''
     }`,
-    `🟢 *Estado Procesal:* ${legalCase.estado}`,
-    `👔 *Abogado Titular:* ${legalCase.responsable}`,
+    `🟢 *Estado del Trámite:* ${legalCase.estado}`,
+    `👔 *Responsable:* ${legalCase.responsable}`,
     nextHearing
-      ? `🗓️ *Próxima Audiencia:* ${nextHearing.tipo} — ${formatHumanDateMX(
+      ? `🗓️ *Próxima Cita / Comparecencia:* ${nextHearing.tipo} — ${formatHumanDateMX(
           nextHearing.fecha
         )} a las ${nextHearing.hora} hrs (${nextHearing.lugarModalidad})`
-      : '🗓️ *Próxima Audiencia:* Sin audiencia programada en los próximos 7 días',
-    `📄 *Documentos integrados en expediente:* ${documentsCount}`,
-    `✅ *Actuaciones en curso por el despacho:* ${pendingTasksCount}`,
+      : '🗓️ *Próxima Cita:* Sin citas programadas en los próximos 7 días',
+    `📄 *Documentos integrados en carpeta:* ${documentsCount}`,
+    `✅ *Gestiones en curso:* ${pendingTasksCount}`,
     '────────────────────',
-    `Folio de verificación: ${legalCase.publicShareToken}`,
+    `Folio de verificación E²FS: ${legalCase.publicShareToken}`,
   ];
   return lines.filter(Boolean).join('\n');
 }
 
 /**
- * Generador RFC 5545 (.ics) para exportar audiencias al calendario móvil o corporativo.
+ * Generador RFC 5545 (.ics) para exportar citas o comparecencias al calendario móvil o corporativo.
  */
 export function buildHearingICS(
   hearing: Hearing,
@@ -642,7 +646,7 @@ export function buildHearingICS(
   const startStr = `${dateCompact}T${hh}${mm}00`;
   const endHour = String(Math.min(23, Number(hh) + 1)).padStart(2, '0');
   const endStr = `${dateCompact}T${endHour}${mm}00`;
-  const summary = `Audiencia: ${hearing.tipo} — ${
+  const summary = `Gestión E²FS: ${hearing.tipo} — ${
     legalCase ? legalCase.numeroInterno : hearing.expedienteId
   }`;
   const description = [
@@ -650,7 +654,7 @@ export function buildHearingICS(
     client ? `Cliente: ${client.nombreCompleto}` : '',
     `Responsable: ${hearing.responsable}`,
     hearing.notas ? `Notas: ${hearing.notas}` : '',
-    'FLEISER · Servicios Jurídicos Fleites Serrano',
+    'E²FS · Servicios Legales Fleites Serrano (Progreso y Mérida, Yucatán)',
   ]
     .filter(Boolean)
     .join('\\n');
@@ -658,10 +662,10 @@ export function buildHearingICS(
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//FLEISER Servicios Juridicos Fleites Serrano//LegalSuite MX//ES',
+    'PRODID:-//E2FS Servicios Legales Fleites Serrano//YucatanSuite//ES',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${hearing.id}@fleiser.mx`,
+    `UID:${hearing.id}@fleitesserrano.mx`,
     `DTSTAMP:${dateCompact}T080000Z`,
     `DTSTART:${startStr}`,
     `DTEND:${endStr}`,
@@ -671,7 +675,7 @@ export function buildHearingICS(
     'BEGIN:VALARM',
     'TRIGGER:-PT24H',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Recordatorio 24h antes de Audiencia FLEISER',
+    'DESCRIPTION:Recordatorio 24h antes de cita E²FS',
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR',

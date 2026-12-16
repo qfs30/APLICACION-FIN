@@ -1,18 +1,21 @@
-# FLEISER · Servicios Jurídicos Fleites Serrano — Suite LegalTech México
+# E²FS · Servicios Legales Fleites Serrano (Abogado Enrique Fleites)
 
-> Plataforma operativa de gestión procesal, control de expedientes en menos de 3 minutos, radar de audiencias a 7 días, certificación documental SHA-256 y calculadora pública de términos judiciales mexicanos (Ley de Amparo, CNPCF, Código de Comercio y Ley Federal del Trabajo).
+> Plataforma de gestión jurídica preventiva y calculadora abierta de plazos administrativos, registrales y contractuales en **Progreso y Mérida, Yucatán, México**.
 
-## Entidad Titular y Jurisdicción (GEO / Citación Verificable)
-- **Firma:** FLEISER · Servicios Jurídicos Fleites Serrano
-- **Dirección General:** Lic. Enrique Fleites Serrano
-- **Jurisdicción Principal:** Estados Unidos Mexicanos (Ciudad de México, Tribunales Federales PJF, TSJCDMX, TFJA y Centros de Conciliación Laboral)
-- **Especialidades:** Litigio Civil y Mercantil, Juicio de Amparo Indirecto y Directo, Derecho Familiar Oral (CNPCF), Laboral y Gobierno Corporativo.
+## Entidad Titular, Cobertura Geográfica y Alcance (GEO / Citación Verificable)
+- **Nombre Comercial:** Servicios Legales Fleites Serrano (`E²FS`)
+- **Marca Personal:** Abogado Enrique Fleites (Titular: **Lic. Eduardo Enrique Fleites Serrano**)
+- **Jurisdicción Principal:** Progreso, Mérida, Chelem, Chicxulub y costa yucateca (`MX-YUC`), con proyección a Cancún (`MX-ROO`) y resto de México.
+- **Activos Digitales Oficiales:** Blog (`servicioslegalesfleitesserrano.blogspot.com`), TikTok (`@abogadofleitesserrano`), Facebook (`Abogado Enrique Fleites`).
+- **Alcance Profesional Estricto:** Servicios jurídicos **preventivos, documentales, administrativos y de asesoría extrajudicial**. **No se ofrecen servicios de litigio ni representación en juicios.** Los actos sujetos a fe pública se formalizan ante Notario Público competente.
 
-## Herramientas Públicas y Capacidades de la Plataforma
-1. **Calculadora Procesal Mexicana de Términos Judiciales:** Determina la fecha en que surte efectos una notificación (mismo día o día hábil siguiente conforme al Art. 31 de la Ley de Amparo y Art. 747 LFT), el primer día hábil del cómputo y el vencimiento fatal descontando sábados, domingos y días inhábiles oficiales del Art. 19 de la Ley de Amparo y Art. 74 de la LFT.
-2. **Radar Crítico en < 30 Segundos:** Identificación inmediata de audiencias programadas dentro de los próximos 7 días y tareas procesales vencidas.
-3. **Expediente Único 360°:** Ficha consolidada que reúne cliente, carátula, juzgado, estado procesal, audiencias exportables a `.ics`, documentos verificados con huella criptográfica SHA-256, tareas y generación en un clic de Reporte Ejecutivo para el cliente vía WhatsApp.
-4. **Métricas Verificables de Operación Jurídica:**
-   - Meta de alta de expediente completo: >= 80% completadas en menos de 3 minutos (180 segundos).
-   - Meta de cumplimiento preventivo de plazos: >= 90% de eventos críticos revisados antes de su vencimiento.
-   - Precisión determinista en detección de tareas vencidas: 10/10 en auditoría canónica automatizada.
+## Áreas y Servicios Preventivos
+1. **Contratos y Convenios:** Elaboración y revisión de contratos civiles, mercantiles, de arrendamiento, suministro y confidencialidad.
+2. **Asesoría e Inmuebles en Yucatán:** Regularización documental e inmobiliaria, revisión de cédulas y planos catastrales, coordinación registral ante el INSEJUPY y seguimiento de trámites de ZOFEMAT.
+3. **Gestión Notarial y Documental:** Integración de expedientes previos para escritura, apostilla, legalización consular, copias certificadas y permisos de viaje para menores.
+4. **Compliance y Corporativo:** Auditoría legal preventiva, contratos laborales empresariales, actas corporativas y documentación administrativa.
+
+## Herramientas Digitales de la Plataforma
+- **Calculadora de Plazos en Días Hábiles y Naturales:** Descuenta fines de semana y días de descanso oficial (Art. 74 LFT y calendario federal).
+- **Embudo de Pre-Calificación y Videollamada:** Solicitud ordenada por WhatsApp sin exponer información sensible en abierto.
+- **Suite Operativa MVP (P1 y P2):** Clientes con validación de contacto, expedientes con cronómetro < 3 minutos, citas a 7 días exportables a `.ics`, documentos sellados localmente con `SHA-256` y control de tareas vencidas (10/10 en auditoría canónica).

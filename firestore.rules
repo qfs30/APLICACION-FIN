@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// FLEISER (Servicios Jurídicos Fleites Serrano)
+// Servicios Legales Fleites Serrano (E²FS)
 // Cloud Firestore Security Rules (v2)
 // ===============================================================
 //
@@ -38,7 +38,7 @@ rules_version = '2';
 //   - caratula: string (required, 3..240 chars)
 //   - numeroInterno: string (required, 2..60 chars)
 //   - expedienteJudicial: string (required, 0..80 chars)
-//   - materia: string (required, enum: Civil | Mercantil | Laboral | Familiar | Amparo | Penal | Corporativo | Administrativo)
+//   - materia: string (required, enum: Civil | Mercantil | Laboral | Familiar | Amparo | Penal | Corporativo | Administrativo | Inmobiliario | Notarial)
 //   - juzgado: string (required, 0..180 chars)
 //   - estado: string (required, enum: Activo | En trámite | En sentencia | Suspendido | Concluido)
 //   - responsable: string (required, 2..120 chars)
@@ -271,7 +271,9 @@ service cloud.firestore {
         'Amparo',
         'Penal',
         'Corporativo',
-        'Administrativo'
+        'Administrativo',
+        'Inmobiliario',
+        'Notarial'
       ];
       let validEstados = [
         'Activo',

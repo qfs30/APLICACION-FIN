@@ -1,11 +1,11 @@
 {
-  "name": "FLEISER · Servicios Jurídicos Fleites Serrano",
-  "short_name": "FLEISER Legal",
-  "description": "Suite LegalTech de gestión de expedientes, radar de audiencias a 7 días, control de términos fatales y calculadora procesal mexicana.",
+  "name": "E²FS · Servicios Legales Fleites Serrano",
+  "short_name": "E²FS Legal",
+  "description": "Suite jurídica preventiva, control de expedientes y calculadora de plazos en Progreso y Mérida, Yucatán.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F7F4EE",
-  "theme_color": "#151E29",
+  "background_color": "#F3F7FA",
+  "theme_color": "#0B2637",
   "lang": "es-MX",
   "icons": [
     {

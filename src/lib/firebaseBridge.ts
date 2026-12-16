@@ -4,8 +4,8 @@ import { buildSeedDatabase } from '../data/seedDataset';
 import { formatLocalISODate } from './legalEngine';
 import type { FleiserDatabase } from '../types/legal';
 
-const STORAGE_KEY = 'fleiser_legal_suite_db_v1';
-const FIREBASE_CFG_KEY = 'fleiser_firebase_runtime_cfg_v1';
+const STORAGE_KEY = 'e2fs_legal_suite_db_v2';
+const FIREBASE_CFG_KEY = 'e2fs_firebase_runtime_cfg_v2';
 
 export interface FirebaseRuntimeConfig {
   apiKey: string;

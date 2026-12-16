@@ -15,45 +15,45 @@ interface PresetOption {
   tipoDias: DeadlineDayType;
 }
 
-const JUDICIAL_PRESETS: PresetOption[] = [
+const PREVENTIVE_PRESETS: PresetOption[] = [
   {
-    id: 'amparo-15',
-    label: 'Demanda de Amparo (15 días · Art. 17 LA)',
-    dias: 15,
+    id: 'aviso-preventivo',
+    label: 'Vigencia Aviso Preventivo Registral / Notarial (30 días naturales)',
+    dias: 30,
+    regimen: 'mismo_dia',
+    tipoDias: 'naturales',
+  },
+  {
+    id: 'prevencion-admin',
+    label: 'Desahogo de Prevención Administrativa / Catastral (5 días hábiles)',
+    dias: 5,
     regimen: 'dia_siguiente',
     tipoDias: 'habiles_judiciales',
   },
   {
-    id: 'revision-10',
-    label: 'Recurso de Revisión Amparo (10 días · Art. 86 LA)',
-    dias: 10,
-    regimen: 'dia_siguiente',
-    tipoDias: 'habiles_judiciales',
-  },
-  {
-    id: 'cnpcf-15',
-    label: 'Contestación Civil / Familiar CNPCF (15 días)',
-    dias: 15,
-    regimen: 'dia_siguiente',
-    tipoDias: 'habiles_judiciales',
-  },
-  {
-    id: 'mercantil-8',
-    label: 'Ejecutivo Mercantil Contestación (8 días · C.Com)',
-    dias: 8,
-    regimen: 'dia_siguiente',
-    tipoDias: 'habiles_judiciales',
-  },
-  {
-    id: 'vista-3',
-    label: 'Desahogo de Vista / Prevención (3 días)',
+    id: 'contrato-revision',
+    label: 'Revisión y Entrega de Proyecto de Contrato / Convenio (3 días hábiles)',
     dias: 3,
-    regimen: 'dia_siguiente',
+    regimen: 'mismo_dia',
     tipoDias: 'habiles_judiciales',
   },
   {
-    id: 'laboral-mismo',
-    label: 'Notificación Electrónica / Laboral LFT (Surte mismo día)',
+    id: 'preaviso-arrendamiento',
+    label: 'Preaviso de Renovación / Terminación de Arrendamiento (15 días naturales)',
+    dias: 15,
+    regimen: 'mismo_dia',
+    tipoDias: 'naturales',
+  },
+  {
+    id: 'auditoria-lft',
+    label: 'Auditoría Documental Laboral Preventiva LFT (10 días hábiles)',
+    dias: 10,
+    regimen: 'mismo_dia',
+    tipoDias: 'habiles_judiciales',
+  },
+  {
+    id: 'apostilla-copias',
+    label: 'Gestión de Apostilla y Copias Certificadas en Yucatán (5 días hábiles)',
     dias: 5,
     regimen: 'mismo_dia',
     tipoDias: 'habiles_judiciales',
@@ -72,14 +72,14 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
   onConvertDeadlineToTask,
   onNotify,
 }) => {
-  const [selectedPreset, setSelectedPreset] = useState<string>('amparo-15');
+  const [selectedPreset, setSelectedPreset] = useState<string>('prevencion-admin');
   const [fechaNotificacion, setFechaNotificacion] = useState<string>(formatLocalISODate());
-  const [diasTermino, setDiasTermino] = useState<number>(15);
+  const [diasTermino, setDiasTermino] = useState<number>(5);
   const [regimenSurtimiento, setRegimenSurtimiento] =
     useState<SurtimientoRegime>('dia_siguiente');
   const [tipoDias, setTipoDias] = useState<DeadlineDayType>('habiles_judiciales');
   const [materiaLabel, setMateriaLabel] = useState<string>(
-    'Demanda de Amparo (15 días · Art. 17 LA)'
+    'Desahogo de Prevención Administrativa / Catastral (5 días hábiles)'
   );
   const [copied, setCopied] = useState(false);
 
@@ -107,7 +107,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
     try {
       await navigator.clipboard.writeText(result.whatsappShareText);
       setCopied(true);
-      onNotify?.('Cédula de cómputo procesal copiada al portapapeles.');
+      onNotify?.('Cédula de cómputo de plazo copiada al portapapeles.');
       setTimeout(() => setCopied(false), 2200);
     } catch {
       onNotify?.('Copie manualmente el resumen generado.');
@@ -127,19 +127,19 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
     >
       <div className="section-header">
         <div>
-          <span className="eyebrow">Herramienta Jurídica Abierta · México</span>
+          <span className="eyebrow">Herramienta Preventiva Abierta · Yucatán y México</span>
           <h2 id="calc-heading">
-            Calculadora Procesal de Términos y Plazos Judiciales
+            Calculadora de Plazos Administrativos, Registrales y Contractuales
           </h2>
         </div>
-        <p style={{ color: 'var(--ink-muted)', fontSize: '0.85rem', maxWidth: '46ch' }}>
-          Descuenta automáticamente sábados, domingos y días inhábiles oficiales (Art. 19 Ley
-          de Amparo y Art. 74 LFT). Compartible por WhatsApp en un clic.
+        <p style={{ color: 'var(--ink-muted)', fontSize: '0.85rem', maxWidth: '48ch' }}>
+          Descuenta automáticamente sábados, domingos y días inhábiles oficiales en México (Art.
+          74 LFT y calendario federal) para trámites catastrales, notariales y de compliance.
         </p>
       </div>
 
-      <div className="preset-chips" role="group" aria-label="Supuestos procesales frecuentes">
-        {JUDICIAL_PRESETS.map((preset) => (
+      <div className="preset-chips" role="group" aria-label="Supuestos de gestión preventiva">
+        {PREVENTIVE_PRESETS.map((preset) => (
           <button
             key={preset.id}
             id={`preset-${preset.id}`}
@@ -155,7 +155,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
       <div className="calc-grid">
         <div className="form-grid-2">
           <div className="field-group span-2">
-            <label htmlFor="calc-materia-label">Actuación o Trámite a Computar</label>
+            <label htmlFor="calc-materia-label">Trámite, Acto o Contrato a Computar</label>
             <input
               id="calc-materia-label"
               type="text"
@@ -165,12 +165,12 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
                 setMateriaLabel(e.target.value);
                 setSelectedPreset('custom');
               }}
-              placeholder="Ej. Contestación de demanda ejecutiva mercantil"
+              placeholder="Ej. Prevención catastral en Progreso o preaviso contractual"
             />
           </div>
 
           <div className="field-group">
-            <label htmlFor="calc-fecha-notificacion">Fecha de Notificación / Emplazamiento</label>
+            <label htmlFor="calc-fecha-notificacion">Fecha Base / Notificación / Ingreso</label>
             <input
               id="calc-fecha-notificacion"
               type="date"
@@ -181,7 +181,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
           </div>
 
           <div className="field-group">
-            <label htmlFor="calc-dias-termino">Días de Término Legal</label>
+            <label htmlFor="calc-dias-termino">Días del Plazo</label>
             <input
               id="calc-dias-termino"
               type="number"
@@ -197,7 +197,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
           </div>
 
           <div className="field-group">
-            <label htmlFor="calc-regimen">¿Cuándo Surte Efectos?</label>
+            <label htmlFor="calc-regimen">Inicio de Efectos</label>
             <select
               id="calc-regimen"
               className="select"
@@ -208,16 +208,16 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
               }}
             >
               <option value="dia_siguiente">
-                Día hábil siguiente (Regla general Amparo / CNPCF / Mercantil)
+                Día hábil siguiente (Notificación administrativa estándar)
               </option>
               <option value="mismo_dia">
-                Mismo día hábil (Electrónica PJF / Autoridades / Laboral LFT)
+                Mismo día hábil (Ventanilla / Entrega contractual / Acuerdo)
               </option>
             </select>
           </div>
 
           <div className="field-group">
-            <label htmlFor="calc-tipo-dias">Naturaleza del Plazo</label>
+            <label htmlFor="calc-tipo-dias">Naturaleza del Cómputo</label>
             <select
               id="calc-tipo-dias"
               className="select"
@@ -228,7 +228,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
               }}
             >
               <option value="habiles_judiciales">
-                Días hábiles judiciales (excluye inhábiles PJF)
+                Días hábiles (excluye fines de semana e inhábiles oficiales)
               </option>
               <option value="naturales">Días naturales corridos</option>
             </select>
@@ -238,7 +238,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
         <div className="calc-result-panel" aria-live="polite">
           <div className="fatal-deadline-banner">
             <div>
-              <small>Vencimiento Fatal del Término (23:59 hrs)</small>
+              <small>Fecha Límite del Plazo Calculado</small>
               <strong>{formatHumanDateMX(result.fechaVencimientoFatal)}</strong>
             </div>
             <span className="badge badge-bronze">
@@ -250,7 +250,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
 
           <div className="timeline-steps">
             <div className="timeline-step">
-              <span>1. Notificación</span>
+              <span>1. Fecha base</span>
               <strong>{formatHumanDateMX(result.fechaNotificacion)}</strong>
             </div>
             <div className="timeline-step">
@@ -264,7 +264,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
           </div>
 
           <div style={{ fontSize: '0.81rem', color: 'var(--ink-secondary)' }}>
-            <strong>Fundamento aplicado:</strong> {result.fundamentoLegal}
+            <strong>Criterio aplicado:</strong> {result.fundamentoLegal}
           </div>
 
           {result.diasInhabilesExcluidos.length > 0 && (
@@ -330,7 +330,7 @@ export const JudicialCalculator: React.FC<JudicialCalculatorProps> = ({
                 className="btn btn-primary"
                 onClick={() =>
                   onConvertDeadlineToTask({
-                    titulo: `Vencimiento fatal: ${materiaLabel}`,
+                    titulo: `Vencimiento de trámite: ${materiaLabel}`,
                     fechaLimite: result.fechaVencimientoFatal,
                   })
                 }

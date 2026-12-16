@@ -123,7 +123,7 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
               <span className="eyebrow">{legalCase.numeroInterno}</span>
               {legalCase.expedienteJudicial && (
                 <span className="badge badge-neutral mono">
-                  Exp. Judicial: {legalCase.expedienteJudicial}
+                  Folio / Trámite: {legalCase.expedienteJudicial}
                 </span>
               )}
               <span className="badge badge-bronze">{legalCase.materia}</span>
@@ -160,9 +160,9 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
           </div>
 
           <div>
-            <span className="eyebrow">Órgano Jurisdiccional y Titular</span>
+            <span className="eyebrow">Dependencia / Notaría y Responsable</span>
             <p style={{ fontWeight: 600, marginTop: '0.2rem' }}>
-              {legalCase.juzgado || 'Por radicar'}
+              {legalCase.juzgado || 'Gestión Interna E²FS'}
             </p>
             <p style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
               Responsable: {legalCase.responsable} · Alta: {formatHumanDateMX(legalCase.fechaAlta)}
@@ -175,7 +175,7 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
               className="eyebrow"
               style={{ display: 'block', marginBottom: '0.3rem' }}
             >
-              Estado Procesal
+              Estado del Trámite
             </label>
             <select
               id="dossier-status-select"
@@ -209,7 +209,7 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
         >
           <div style={{ fontSize: '0.83rem' }}>
             <strong>Ficha Ejecutiva para el Cliente:</strong> envíe el estatus actualizado con
-            sello FLEISER sin exponer notas internas.
+            sello E²FS · Servicios Legales Fleites Serrano sin exponer notas internas.
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <button
@@ -242,12 +242,12 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
           </div>
         </div>
 
-        {/* Vista Unificada 360°: Audiencias + Documentos + Tareas en la misma ficha */}
+        {/* Vista Unificada 360°: Citas + Documentos + Tareas en la misma ficha */}
         <div className="dossier-columns">
-          {/* Columna 1: Audiencias */}
+          {/* Columna 1: Citas y Comparecencias */}
           <div className="dossier-subpanel">
             <h4>
-              <span>Audiencias ({hearings.length})</span>
+              <span>Citas y Gestiones ({hearings.length})</span>
               <button
                 id="btn-dossier-add-hearing"
                 type="button"
@@ -260,7 +260,7 @@ export const CaseDossierModal: React.FC<CaseDossierModalProps> = ({
             </h4>
             {sortedHearings.length === 0 ? (
               <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-                No hay audiencias registradas en este expediente.
+                No hay citas o comparecencias programadas en este expediente.
               </p>
             ) : (
               sortedHearings.map((h) => (

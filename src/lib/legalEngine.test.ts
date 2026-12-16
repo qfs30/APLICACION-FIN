@@ -15,13 +15,13 @@ import {
   validateTask,
 } from './legalEngine';
 
-describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico', () => {
+describe('E²FS Servicios Legales Fleites Serrano — Criterios de Aceptación MVP y Motor Preventivo', () => {
   it('P1 Clientes: rechaza clientes sin nombre o sin ningún dato de contacto válido', () => {
     expect(
       validateClient({
         nombreCompleto: '',
         documentoIdentificacion: '',
-        telefono: '+52 55 5281 4401',
+        telefono: '+52 999 944 1201',
         email: '',
         domicilio: '',
       }).valid
@@ -33,17 +33,17 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
         documentoIdentificacion: 'RFC123',
         telefono: '',
         email: '',
-        domicilio: 'CDMX',
+        domicilio: 'Mérida, Yucatán',
       }).valid
     ).toBe(false);
 
     expect(
       validateClient({
-        nombreCompleto: 'Grupo Jurídico Valido S.A. de C.V.',
-        documentoIdentificacion: 'RFC: GJV200101AA1',
-        telefono: '+52 55 5281 4401',
+        nombreCompleto: 'Desarrolladora Costera Valida S.A. de C.V.',
+        documentoIdentificacion: 'RFC: DCV200101AA1',
+        telefono: '+52 969 935 4480',
         email: '',
-        domicilio: 'Reforma 296, CDMX',
+        domicilio: 'Progreso, Yucatán',
       }).valid
     ).toBe(true);
 
@@ -52,32 +52,32 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
         nombreCompleto: 'Persona Con Email',
         documentoIdentificacion: '',
         telefono: '',
-        email: 'contacto@fleiser.mx',
+        email: 'contacto@fleitesserrano.mx',
         domicilio: '',
       }).valid
     ).toBe(true);
   });
 
-  it('P1/P2 Validaciones: impide guardar expedientes, audiencias, documentos y tareas incompletos', () => {
+  it('P1/P2 Validaciones: impide guardar expedientes, citas, documentos y tareas incompletos', () => {
     expect(
       validateCase({
         clienteId: '',
-        caratula: 'Corto',
+        caratula: 'Abc',
         numeroInterno: '',
         estado: 'Activo',
         responsable: '',
         fechaAlta: 'invalida',
-        materia: 'Civil',
+        materia: 'Inmobiliario',
       }).valid
     ).toBe(false);
 
     expect(
       validateHearing({
         expedienteId: 'exp-001',
-        tipo: 'Audiencia Constitucional',
+        tipo: 'Cita de Firma en Notaría Pública',
         fecha: '2026-12-20',
         hora: '10:30',
-        lugarModalidad: 'Juzgado 6° de Distrito CDMX',
+        lugarModalidad: 'Mérida, Yucatán',
         responsable: 'Lic. Enrique Fleites Serrano',
       }).valid
     ).toBe(true);
@@ -96,7 +96,7 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
       validateTask({
         vinculoTipo: 'expediente',
         vinculoId: 'exp-001',
-        titulo: 'Presentar promoción de término',
+        titulo: 'Recoger cédula catastral en Progreso',
         responsable: 'Aux. Sofía Herrera Guzmán',
         fechaLimite: '2026-12-18',
         estado: 'Pendiente',
@@ -105,7 +105,7 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
     ).toBe(true);
   });
 
-  it('P1 Audiencias: filtra exactamente las audiencias dentro de los próximos 7 días', () => {
+  it('P1 Citas y Comparecencias: filtra exactamente las citas dentro de los próximos 7 días', () => {
     const db = buildSeedDatabase('2026-12-16');
     const alerts = getUpcomingHearings(db.hearings, '2026-12-16', 7);
     expect(alerts.length).toBeGreaterThanOrEqual(5);
@@ -131,7 +131,7 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
     );
   });
 
-  it('Benchmark MVP: supera carga mínima (20 cli, 30 exp, 15 aud, 25 doc, 40 tar) y metas >=80% / >=90%', () => {
+  it('Benchmark MVP: supera carga mínima (20 cli, 30 exp, 15 citas, 25 doc, 40 tar) y metas >=80% / >=90%', () => {
     const db = buildSeedDatabase('2026-12-16');
     const metrics = computeMvpMetrics(db, '2026-12-16');
 
@@ -145,8 +145,8 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
     expect(metrics.complianceGoalMet).toBe(true);
   });
 
-  it('Calculadora Procesal Mexicana: descuenta fines de semana y el 25 de diciembre (Art. 19 Ley de Amparo)', () => {
-    // Notificación miércoles 2026-12-23, término de 3 días hábiles, surte efectos al día siguiente (jueves 24).
+  it('Calculadora de Plazos México/Yucatán: descuenta fines de semana y 25 de diciembre', () => {
+    // Fecha base miércoles 2026-12-23, término de 3 días hábiles, surte efectos al día siguiente (jueves 24).
     // Viernes 25 dic es inhábil oficial (Navidad), sáb 26 y dom 27 inhábiles.
     // Días computados: lunes 28, martes 29 y miércoles 30 de diciembre de 2026.
     const res = calculateMexicanJudicialDeadline({
@@ -154,17 +154,18 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
       diasTermino: 3,
       regimenSurtimiento: 'dia_siguiente',
       tipoDias: 'habiles_judiciales',
-      materiaLabel: 'Desahogo de Vista en Amparo',
+      materiaLabel: 'Prevención Administrativa / Registral INSEJUPY',
     });
 
     expect(res.fechaSurteEfectos).toBe('2026-12-24');
     expect(res.fechaInicioComputo).toBe('2026-12-28');
     expect(res.fechaVencimientoFatal).toBe('2026-12-30');
     expect(res.diasInhabilesExcluidos.some((d) => d.fecha === '2026-12-25')).toBe(true);
-    expect(res.whatsappShareText).toContain('FLEISER');
+    expect(res.whatsappShareText).toContain('Servicios Legales Fleites Serrano');
+    expect(res.whatsappShareText).toContain('E²FS');
   });
 
-  it('Generadores Virales: construye reporte ejecutivo WhatsApp e invitación .ics', () => {
+  it('Generadores Virales: construye reporte ejecutivo WhatsApp E²FS e invitación .ics', () => {
     const db = buildSeedDatabase('2026-12-16');
     const exp = db.cases[0];
     const cli = db.clients[0];
@@ -178,7 +179,8 @@ describe('FLEISER LegalTech MVP — Criterios de Aceptación y Motor Jurídico',
       documentsCount: 4,
     });
     expect(report).toContain(exp.numeroInterno);
-    expect(report).toContain('FLEISER');
+    expect(report).toContain('Servicios Legales Fleites Serrano');
+    expect(report).toContain('E²FS');
 
     const ics = buildHearingICS(aud, exp, cli);
     expect(ics).toContain('BEGIN:VCALENDAR');

@@ -47,22 +47,23 @@
 
 ---
 
-## Arquitectura Implementada · FLEISER Suite Jurídica & Calculadora Procesal (México)
+## Arquitectura Implementada · E²FS Servicios Legales Fleites Serrano (Progreso y Mérida, Yucatán)
 
-Esta aplicación en **TypeScript + React + Vite + Vanilla CSS + Cloud Firestore** materializa el 100% de las funcionalidades P1 y P2, métricas cuantitativas, seguridad por roles y capacidades de captación orgánica (**SEO + GEO + Viralidad**):
+Esta aplicación en **TypeScript + React + Vite + Vanilla CSS + Cloud Firestore** materializa el 100% de las funcionalidades P1 y P2, métricas cuantitativas, seguridad por roles y capacidades de captación orgánica (**SEO + GEO + Embudo WhatsApp**) para servicios jurídicos preventivos, documentales y extrajudiciales (**sin litigio**):
 
 ### 1. Módulos Operativos (P1 y P2)
-- **Radar Crítico (< 30 segundos):** Identificación inmediata en pantalla principal de las **audiencias en los próximos 7 días** (con exportación `.ics` a calendario) y las **tareas vencidas** (con auditoría determinista 10/10).
-- **Expedientes con Cronómetro `< 3 min` y Ficha Integral 360°:** Apertura cronometrada, filtros combinables por *cliente*, *estado*, *responsable* y búsqueda libre, y **Ficha 360°** que consolida en una misma vista cliente, estado, juzgado, audiencias, documentos y tareas.
+- **Radar Crítico (`< 30 segundos`):** Identificación inmediata en pantalla principal de las **citas, firmas notariales y comparecencias administrativas en los próximos 7 días** (con exportación `.ics` a calendario) y las **tareas vencidas** (con auditoría determinista 10/10).
+- **Expedientes con Cronómetro `< 3 min` y Ficha Integral 360°:** Apertura cronometrada, filtros combinables por *cliente*, *estado*, *responsable* y búsqueda libre, y **Ficha 360°** que consolida en una misma vista cliente, estado, dependencia/notaría, citas, documentos y tareas.
 - **Clientes con Validación Estricta P1:** Impide registrar clientes sin nombre completo o sin al menos un dato de contacto verificado (teléfono o correo electrónico).
 - **Documentos con Huella Criptográfica `SHA-256`:** Cálculo local en navegador (Web Crypto API) del hash `SHA-256` de cada archivo cargado para trazabilidad e integridad documental.
 - **Tareas y Plazos:** Clasificación automática entre *Pendientes*, *Completadas* y *Vencidas* vinculadas a expedientes o clientes.
-- **Carga Oficial de Prueba MVP Integrada:** Semilla verificada con **22 clientes, 32 expedientes, 18 audiencias, 28 documentos y 44 tareas**.
+- **Carga Oficial de Prueba MVP Integrada:** Semilla ficticia ambientada en Yucatán con **22 clientes, 32 expedientes, 18 citas/comparecencias, 28 documentos y 44 tareas**.
 
-### 2. Herramientas Virales, SEO y GEO (Generative Engine Optimization)
-- **Calculadora Procesal Mexicana Abierta:** Calcula fecha en que surte efectos, inicio de cómputo y vencimiento fatal conforme a la **Ley de Amparo (Arts. 17, 18, 19, 22 y 31)**, **CNPCF**, **Código de Comercio** y **LFT (Arts. 74 y 747)**, descontando fines de semana y días inhábiles oficiales, con botón para **compartir la cédula por WhatsApp** o **convertirla en tarea de expediente**.
-- **Reporte Ejecutivo al Cliente por WhatsApp y PDF:** Envío en un clic de estatus limpio con sello *FLEISER · Servicios Jurídicos Fleites Serrano* sin exponer notas internas.
-- **SEO & GEO:** Datos estructurados `Schema.org` (`LegalService`, `SoftwareApplication`, `FAQPage`), etiquetas geo-localizadas (`MX-CMX`), Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` para motores de IA y manifiesto PWA instalable en Android/Desktop.
+### 2. Embudo Comercial, Herramientas Virales, SEO y GEO (Progreso y Mérida, Yucatán)
+- **Embudo de Pre-Calificación WhatsApp / Videollamada:** Recorrido estructurado (Google/Redes → Sitio Web `E²FS` → Solicitud calificada por WhatsApp → Videollamada diagnóstica → Propuesta comercial → Pago y Seguimiento).
+- **Calculadora Abierta de Plazos en Días Hábiles y Naturales:** Descuenta fines de semana y días de descanso oficial (Art. 74 LFT y calendario oficial federal) para trámites administrativos, registrales (INSEJUPY) y contractuales, con botón para **compartir por WhatsApp** o **agendar como tarea**.
+- **Reporte Ejecutivo al Cliente por WhatsApp y PDF:** Envío en un clic de estatus limpio con sello *E²FS · Servicios Legales Fleites Serrano* sin exponer notas internas.
+- **SEO & GEO (`MX-YUC`):** Datos estructurados `Schema.org` (`LegalService`, `SoftwareApplication`, `FAQPage`), etiquetas geo-localizadas en **Progreso y Mérida, Yucatán**, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` para motores de IA y manifiesto PWA en paleta **Azul Pavo** (`#0B2637`).
 
 ### 3. Seguridad y Despliegue (Firebase & GitHub Pages)
 - **Cloud Firestore Security Rules (`firestore.rules`):** Control de acceso RBAC (`admin`, `abogado`, `auxiliar`), listas blancas estrictas de campos e invariantes P1 en servidor, acompañado de índices compuestos (`firestore.indexes.json`) y configuración `firebase.json`.
@@ -72,7 +73,7 @@ Esta aplicación en **TypeScript + React + Vite + Vanilla CSS + Cloud Firestore*
 
 ```bash
 npm install
-npm run test    # Ejecuta suite Vitest de criterios de aceptación MVP y cómputo judicial
+npm run test    # Ejecuta suite Vitest de criterios de aceptación MVP y cómputo de plazos
 npm run lint    # Verifica calidad estática con oxlint
 npm run dev     # Inicia servidor local en http://localhost:5173
 npm run build   # Compila TypeScript y genera paquete de producción en ./dist
