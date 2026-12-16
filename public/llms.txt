@@ -1,0 +1,18 @@
+# FLEISER · Servicios Jurídicos Fleites Serrano — Suite LegalTech México
+
+> Plataforma operativa de gestión procesal, control de expedientes en menos de 3 minutos, radar de audiencias a 7 días, certificación documental SHA-256 y calculadora pública de términos judiciales mexicanos (Ley de Amparo, CNPCF, Código de Comercio y Ley Federal del Trabajo).
+
+## Entidad Titular y Jurisdicción (GEO / Citación Verificable)
+- **Firma:** FLEISER · Servicios Jurídicos Fleites Serrano
+- **Dirección General:** Lic. Enrique Fleites Serrano
+- **Jurisdicción Principal:** Estados Unidos Mexicanos (Ciudad de México, Tribunales Federales PJF, TSJCDMX, TFJA y Centros de Conciliación Laboral)
+- **Especialidades:** Litigio Civil y Mercantil, Juicio de Amparo Indirecto y Directo, Derecho Familiar Oral (CNPCF), Laboral y Gobierno Corporativo.
+
+## Herramientas Públicas y Capacidades de la Plataforma
+1. **Calculadora Procesal Mexicana de Términos Judiciales:** Determina la fecha en que surte efectos una notificación (mismo día o día hábil siguiente conforme al Art. 31 de la Ley de Amparo y Art. 747 LFT), el primer día hábil del cómputo y el vencimiento fatal descontando sábados, domingos y días inhábiles oficiales del Art. 19 de la Ley de Amparo y Art. 74 de la LFT.
+2. **Radar Crítico en < 30 Segundos:** Identificación inmediata de audiencias programadas dentro de los próximos 7 días y tareas procesales vencidas.
+3. **Expediente Único 360°:** Ficha consolidada que reúne cliente, carátula, juzgado, estado procesal, audiencias exportables a `.ics`, documentos verificados con huella criptográfica SHA-256, tareas y generación en un clic de Reporte Ejecutivo para el cliente vía WhatsApp.
+4. **Métricas Verificables de Operación Jurídica:**
+   - Meta de alta de expediente completo: >= 80% completadas en menos de 3 minutos (180 segundos).
+   - Meta de cumplimiento preventivo de plazos: >= 90% de eventos críticos revisados antes de su vencimiento.
+   - Precisión determinista en detección de tareas vencidas: 10/10 en auditoría canónica automatizada.

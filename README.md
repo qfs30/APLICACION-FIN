@@ -44,3 +44,36 @@
 - [ ] **Auxiliares:** crear 5 tareas con distintas fechas límite y validar que las vencidas aparezcan en el listado correspondiente.
 - [ ] **Abogados y auxiliares:** revisar la vista de audiencias próximas y confirmar que no falten eventos de los próximos 7 días.
 - [ ] **Equipo de producto:** registrar observaciones con severidad P1/P2/P3 y convertir las P1 en correcciones obligatorias antes de la siguiente iteración.
+
+---
+
+## Arquitectura Implementada · FLEISER Suite Jurídica & Calculadora Procesal (México)
+
+Esta aplicación en **TypeScript + React + Vite + Vanilla CSS + Cloud Firestore** materializa el 100% de las funcionalidades P1 y P2, métricas cuantitativas, seguridad por roles y capacidades de captación orgánica (**SEO + GEO + Viralidad**):
+
+### 1. Módulos Operativos (P1 y P2)
+- **Radar Crítico (< 30 segundos):** Identificación inmediata en pantalla principal de las **audiencias en los próximos 7 días** (con exportación `.ics` a calendario) y las **tareas vencidas** (con auditoría determinista 10/10).
+- **Expedientes con Cronómetro `< 3 min` y Ficha Integral 360°:** Apertura cronometrada, filtros combinables por *cliente*, *estado*, *responsable* y búsqueda libre, y **Ficha 360°** que consolida en una misma vista cliente, estado, juzgado, audiencias, documentos y tareas.
+- **Clientes con Validación Estricta P1:** Impide registrar clientes sin nombre completo o sin al menos un dato de contacto verificado (teléfono o correo electrónico).
+- **Documentos con Huella Criptográfica `SHA-256`:** Cálculo local en navegador (Web Crypto API) del hash `SHA-256` de cada archivo cargado para trazabilidad e integridad documental.
+- **Tareas y Plazos:** Clasificación automática entre *Pendientes*, *Completadas* y *Vencidas* vinculadas a expedientes o clientes.
+- **Carga Oficial de Prueba MVP Integrada:** Semilla verificada con **22 clientes, 32 expedientes, 18 audiencias, 28 documentos y 44 tareas**.
+
+### 2. Herramientas Virales, SEO y GEO (Generative Engine Optimization)
+- **Calculadora Procesal Mexicana Abierta:** Calcula fecha en que surte efectos, inicio de cómputo y vencimiento fatal conforme a la **Ley de Amparo (Arts. 17, 18, 19, 22 y 31)**, **CNPCF**, **Código de Comercio** y **LFT (Arts. 74 y 747)**, descontando fines de semana y días inhábiles oficiales, con botón para **compartir la cédula por WhatsApp** o **convertirla en tarea de expediente**.
+- **Reporte Ejecutivo al Cliente por WhatsApp y PDF:** Envío en un clic de estatus limpio con sello *FLEISER · Servicios Jurídicos Fleites Serrano* sin exponer notas internas.
+- **SEO & GEO:** Datos estructurados `Schema.org` (`LegalService`, `SoftwareApplication`, `FAQPage`), etiquetas geo-localizadas (`MX-CMX`), Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` para motores de IA y manifiesto PWA instalable en Android/Desktop.
+
+### 3. Seguridad y Despliegue (Firebase & GitHub Pages)
+- **Cloud Firestore Security Rules (`firestore.rules`):** Control de acceso RBAC (`admin`, `abogado`, `auxiliar`), listas blancas estrictas de campos e invariantes P1 en servidor, acompañado de índices compuestos (`firestore.indexes.json`) y configuración `firebase.json`.
+- **CI/CD en GitHub Actions (`.github/workflows/static.yml`):** Ejecuta automáticamente `npm run test` (Vitest) y `npm run build` antes de publicar en GitHub Pages.
+
+### Comandos de Desarrollo y Verificación
+
+```bash
+npm install
+npm run test    # Ejecuta suite Vitest de criterios de aceptación MVP y cómputo judicial
+npm run lint    # Verifica calidad estática con oxlint
+npm run dev     # Inicia servidor local en http://localhost:5173
+npm run build   # Compila TypeScript y genera paquete de producción en ./dist
+```

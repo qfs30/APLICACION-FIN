@@ -1,0 +1,18 @@
+{
+  "name": "FLEISER · Servicios Jurídicos Fleites Serrano",
+  "short_name": "FLEISER Legal",
+  "description": "Suite LegalTech de gestión de expedientes, radar de audiencias a 7 días, control de términos fatales y calculadora procesal mexicana.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#151E29",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

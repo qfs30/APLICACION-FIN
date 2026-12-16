@@ -1,0 +1,471 @@
+rules_version = '2';
+
+// ===============================================================
+// FLEISER (Servicios Jurídicos Fleites Serrano)
+// Cloud Firestore Security Rules (v2)
+// ===============================================================
+//
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users/{userId}
+// Document ID: Firebase Auth UID
+// Fields:
+//   - name: string (required, 2..120 chars, non-whitespace) - Full name of staff member
+//   - email: string (required, 3..160 chars, email format, immutable for non-admin) - Firm email
+//   - role: string (required, 'admin' | 'abogado' | 'auxiliar', immutable for non-admin) - RBAC role
+//   - active: bool (required, immutable for non-admin) - Whether staff account is active
+//   - createdAt: string | timestamp (required, immutable) - Profile creation timestamp
+//   - updatedAt: string | timestamp (optional) - Last profile update timestamp
+//
+// Collection: clients/{clientId}
+// Document ID: Auto-generated or deterministic client ID
+// Fields (strict hasAll + hasOnly):
+//   - nombreCompleto: string (required, 2..160 chars) - Client full name (MVP P1 required)
+//   - documentoIdentificacion: string (required, 0..60 chars) - RFC/CURP/INE/Passport
+//   - telefono: string (required, 0..40 chars) - Contact phone
+//   - email: string (required, 0..160 chars) - Contact email
+//   - domicilio: string (required, 0..300 chars) - Address
+//     * P1 Contact Invariant: telefono.trim().size() >= 7 || email.trim().size() >= 5 (valid email)
+//   - createdAt: string (required, 1..64 chars, immutable)
+//   - updatedAt: string (required, 1..64 chars)
+//   - createdBy: string (required, 1..160 chars, immutable)
+//
+// Collection: cases/{caseId} (Expedientes)
+// Document ID: Auto-generated or deterministic case ID
+// Fields (strict hasAll + hasOnly):
+//   - clienteId: string (required, 1..120 chars)
+//   - caratula: string (required, 3..240 chars)
+//   - numeroInterno: string (required, 2..60 chars)
+//   - expedienteJudicial: string (required, 0..80 chars)
+//   - materia: string (required, enum: Civil | Mercantil | Laboral | Familiar | Amparo | Penal | Corporativo | Administrativo)
+//   - juzgado: string (required, 0..180 chars)
+//   - estado: string (required, enum: Activo | En trámite | En sentencia | Suspendido | Concluido)
+//   - responsable: string (required, 2..120 chars)
+//   - fechaAlta: string (required, 8..40 chars)
+//   - tiempoAltaSegundos: number (required, >= 0)
+//   - publicShareToken: string (required, 0..80 chars)
+//   - createdAt: string (required, 1..64 chars, immutable)
+//   - updatedAt: string (required, 1..64 chars)
+//   - createdBy: string (required, 1..160 chars, immutable)
+//
+// Collection: hearings/{hearingId} (Audiencias)
+// Document ID: Auto-generated or deterministic hearing ID
+// Fields (strict hasAll + hasOnly):
+//   - expedienteId: string (required, 1..120 chars)
+//   - tipo: string (required, 2..120 chars)
+//   - fecha: string (required, 10..30 chars)
+//   - hora: string (required, 4..15 chars)
+//   - lugarModalidad: string (required, 2..220 chars)
+//   - responsable: string (required, 2..120 chars)
+//   - revisadaAntesVencimiento: bool (required)
+//   - notas: string (required, 0..1000 chars)
+//   - createdAt: string (required, 1..64 chars, immutable)
+//   - updatedAt: string (required, 1..64 chars)
+//   - createdBy: string (required, 1..160 chars, immutable)
+//
+// Collection: documents/{docId} (Documentos)
+// Document ID: Auto-generated or deterministic document ID
+// Fields (strict hasAll + hasOnly):
+//   - expedienteId: string (required, 1..120 chars)
+//   - tipo: string (required, 2..80 chars)
+//   - fecha: string (required, 10..30 chars)
+//   - descripcion: string (required, 2..400 chars)
+//   - responsableCarga: string (required, 2..120 chars)
+//   - nombreArchivo: string (required, 0..200 chars)
+//   - tamanoBytes: number (required, >= 0)
+//   - sha256: string (required, 0..64 chars)
+//   - urlReferencia: string (required, 0..500 chars)
+//   - createdAt: string (required, 1..64 chars, immutable)
+//   - updatedAt: string (required, 1..64 chars)
+//   - createdBy: string (required, 1..160 chars, immutable)
+//
+// Collection: tasks/{taskId} (Tareas)
+// Document ID: Auto-generated or deterministic task ID
+// Fields (strict hasAll + hasOnly):
+//   - vinculoTipo: string (required, 'expediente' | 'cliente')
+//   - vinculoId: string (required, 1..120 chars)
+//   - titulo: string (required, 2..240 chars)
+//   - responsable: string (required, 2..120 chars)
+//   - fechaLimite: string (required, 10..30 chars)
+//   - estado: string (required, 'Pendiente' | 'En progreso' | 'Completada')
+//   - prioridad: string (required, 'Alta' | 'Media' | 'Baja')
+//   - revisadaAntesVencimiento: bool (required)
+//   - createdAt: string (required, 1..64 chars, immutable)
+//   - updatedAt: string (required, 1..64 chars)
+//   - createdBy: string (required, 1..160 chars, immutable)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Authentication & RBAC Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function currentUserPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isActiveUser() {
+      return isAuthenticated() &&
+             exists(currentUserPath()) &&
+             get(currentUserPath()).data.active == true;
+    }
+
+    function isAdmin() {
+      return isActiveUser() &&
+             get(currentUserPath()).data.role == 'admin';
+    }
+
+    function isAbogado() {
+      return isActiveUser() &&
+             get(currentUserPath()).data.role == 'abogado';
+    }
+
+    function isAuxiliar() {
+      return isActiveUser() &&
+             get(currentUserPath()).data.role == 'auxiliar';
+    }
+
+    function isStaff() {
+      return isActiveUser() &&
+             get(currentUserPath()).data.role in ['admin', 'abogado', 'auxiliar'];
+    }
+
+    // ===============================================================
+    // Schema & Field Validation Helper Functions
+    // ===============================================================
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasExactFields(fields) {
+      return hasRequiredFields(fields) && hasOnlyAllowedFields(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Non-empty trimmed string within [minLen, maxLen]
+    function isValidRequiredString(val, minLen, maxLen) {
+      return val is string &&
+             val.trim().size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // String allowing empty value within [0, maxLen]
+    function isValidBoundedString(val, maxLen) {
+      return val is string &&
+             val.size() >= 0 &&
+             val.size() <= maxLen;
+    }
+
+    function isValidEmailFormat(email) {
+      return email is string &&
+             email.trim().matches('^[^\\s@]+@[^\\s@]+$');
+    }
+
+    function isValidStringOrTimestamp(val) {
+      return (val is timestamp) ||
+             isValidRequiredString(val, 1, 64);
+    }
+
+    function isValidNonNegativeNumber(val, maxVal) {
+      return (val is int || val is float) &&
+             val >= 0 &&
+             val <= maxVal;
+    }
+
+    function isValidSafeReferenceUrl(url, maxLen) {
+      return isValidBoundedString(url, maxLen) &&
+             !url.matches('(?is)^\\s*(javascript|vbscript|data):.*');
+    }
+
+    function hasValidAuditMetadata(data) {
+      return isValidRequiredString(data.createdAt, 1, 64) &&
+             isValidRequiredString(data.updatedAt, 1, 64) &&
+             isValidRequiredString(data.createdBy, 1, 160);
+    }
+
+    // ===============================================================
+    // Domain Validators (Invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasRequiredFields(['name', 'email', 'role', 'active', 'createdAt']) &&
+             hasOnlyAllowedFields(['name', 'email', 'role', 'active', 'createdAt', 'updatedAt']) &&
+             isValidRequiredString(data.name, 2, 120) &&
+             isValidRequiredString(data.email, 3, 160) &&
+             isValidEmailFormat(data.email) &&
+             data.role in ['admin', 'abogado', 'auxiliar'] &&
+             data.active is bool &&
+             isValidStringOrTimestamp(data.createdAt) &&
+             (!('updatedAt' in data) || isValidStringOrTimestamp(data.updatedAt));
+    }
+
+    function isValidClient(data) {
+      let allowed = [
+        'nombreCompleto',
+        'documentoIdentificacion',
+        'telefono',
+        'email',
+        'domicilio',
+        'createdAt',
+        'updatedAt',
+        'createdBy'
+      ];
+      let hasPhone = data.telefono is string && data.telefono.trim().size() >= 7;
+      let hasEmail = data.email is string &&
+                     data.email.trim().size() >= 5 &&
+                     isValidEmailFormat(data.email);
+
+      return hasExactFields(allowed) &&
+             isValidRequiredString(data.nombreCompleto, 2, 160) &&
+             isValidBoundedString(data.documentoIdentificacion, 60) &&
+             isValidBoundedString(data.telefono, 40) &&
+             isValidBoundedString(data.email, 160) &&
+             (data.email.trim().size() == 0 || isValidEmailFormat(data.email)) &&
+             isValidBoundedString(data.domicilio, 300) &&
+             (hasPhone || hasEmail) &&
+             hasValidAuditMetadata(data);
+    }
+
+    function isValidCase(data) {
+      let allowed = [
+        'clienteId',
+        'caratula',
+        'numeroInterno',
+        'expedienteJudicial',
+        'materia',
+        'juzgado',
+        'estado',
+        'responsable',
+        'fechaAlta',
+        'tiempoAltaSegundos',
+        'publicShareToken',
+        'createdAt',
+        'updatedAt',
+        'createdBy'
+      ];
+      let validMaterias = [
+        'Civil',
+        'Mercantil',
+        'Laboral',
+        'Familiar',
+        'Amparo',
+        'Penal',
+        'Corporativo',
+        'Administrativo'
+      ];
+      let validEstados = [
+        'Activo',
+        'En trámite',
+        'En sentencia',
+        'Suspendido',
+        'Concluido'
+      ];
+
+      return hasExactFields(allowed) &&
+             isValidRequiredString(data.clienteId, 1, 120) &&
+             isValidRequiredString(data.caratula, 3, 240) &&
+             isValidRequiredString(data.numeroInterno, 2, 60) &&
+             isValidBoundedString(data.expedienteJudicial, 80) &&
+             data.materia is string && data.materia in validMaterias &&
+             isValidBoundedString(data.juzgado, 180) &&
+             data.estado is string && data.estado in validEstados &&
+             isValidRequiredString(data.responsable, 2, 120) &&
+             isValidRequiredString(data.fechaAlta, 8, 40) &&
+             isValidNonNegativeNumber(data.tiempoAltaSegundos, 315360000) &&
+             isValidBoundedString(data.publicShareToken, 80) &&
+             hasValidAuditMetadata(data);
+    }
+
+    function isValidHearing(data) {
+      let allowed = [
+        'expedienteId',
+        'tipo',
+        'fecha',
+        'hora',
+        'lugarModalidad',
+        'responsable',
+        'revisadaAntesVencimiento',
+        'notas',
+        'createdAt',
+        'updatedAt',
+        'createdBy'
+      ];
+
+      return hasExactFields(allowed) &&
+             isValidRequiredString(data.expedienteId, 1, 120) &&
+             isValidRequiredString(data.tipo, 2, 120) &&
+             isValidRequiredString(data.fecha, 10, 30) &&
+             isValidRequiredString(data.hora, 4, 15) &&
+             isValidRequiredString(data.lugarModalidad, 2, 220) &&
+             isValidRequiredString(data.responsable, 2, 120) &&
+             data.revisadaAntesVencimiento is bool &&
+             isValidBoundedString(data.notas, 1000) &&
+             hasValidAuditMetadata(data);
+    }
+
+    function isValidDocument(data) {
+      let allowed = [
+        'expedienteId',
+        'tipo',
+        'fecha',
+        'descripcion',
+        'responsableCarga',
+        'nombreArchivo',
+        'tamanoBytes',
+        'sha256',
+        'urlReferencia',
+        'createdAt',
+        'updatedAt',
+        'createdBy'
+      ];
+
+      return hasExactFields(allowed) &&
+             isValidRequiredString(data.expedienteId, 1, 120) &&
+             isValidRequiredString(data.tipo, 2, 80) &&
+             isValidRequiredString(data.fecha, 10, 30) &&
+             isValidRequiredString(data.descripcion, 2, 400) &&
+             isValidRequiredString(data.responsableCarga, 2, 120) &&
+             isValidBoundedString(data.nombreArchivo, 200) &&
+             isValidNonNegativeNumber(data.tamanoBytes, 10737418240) &&
+             isValidBoundedString(data.sha256, 64) &&
+             isValidSafeReferenceUrl(data.urlReferencia, 500) &&
+             hasValidAuditMetadata(data);
+    }
+
+    function isValidTask(data) {
+      let allowed = [
+        'vinculoTipo',
+        'vinculoId',
+        'titulo',
+        'responsable',
+        'fechaLimite',
+        'estado',
+        'prioridad',
+        'revisadaAntesVencimiento',
+        'createdAt',
+        'updatedAt',
+        'createdBy'
+      ];
+
+      return hasExactFields(allowed) &&
+             data.vinculoTipo is string &&
+             data.vinculoTipo in ['expediente', 'cliente'] &&
+             isValidRequiredString(data.vinculoId, 1, 120) &&
+             isValidRequiredString(data.titulo, 2, 240) &&
+             isValidRequiredString(data.responsable, 2, 120) &&
+             isValidRequiredString(data.fechaLimite, 10, 30) &&
+             data.estado is string &&
+             data.estado in ['Pendiente', 'En progreso', 'Completada'] &&
+             data.prioridad is string &&
+             data.prioridad in ['Alta', 'Media', 'Baja'] &&
+             data.revisadaAntesVencimiento is bool &&
+             hasValidAuditMetadata(data);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Staff Profiles: users/{userId}
+    match /users/{userId} {
+      // Active firm staff can read firm profiles; authenticated users can check their own profile doc
+      allow read: if isStaff() || isOwner(userId);
+
+      // Self-registration strictly locked to 'auxiliar' (prevents privilege escalation); admins can provision any valid role
+      allow create: if isValidUser(request.resource.data) && (
+        (isOwner(userId) && request.resource.data.role == 'auxiliar') ||
+        isAdmin()
+      );
+
+      // Active users can update their own name without changing email, role, active, or createdAt; admins manage roles/status
+      allow update: if isValidUser(request.resource.data) && (
+        (
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['createdAt'])
+        ) ||
+        (
+          isOwner(userId) &&
+          isStaff() &&
+          areImmutableFieldsUnchanged(['email', 'role', 'active', 'createdAt'])
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. Clients: clients/{clientId}
+    match /clients/{clientId} {
+      allow read: if isStaff();
+      allow create: if isStaff() && isValidClient(request.resource.data);
+      allow update: if isStaff() &&
+                    isValidClient(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt', 'createdBy']);
+      allow delete: if isAdmin();
+    }
+
+    // 3. Cases (Expedientes): cases/{caseId}
+    match /cases/{caseId} {
+      allow read: if isStaff();
+      allow create: if isStaff() && isValidCase(request.resource.data);
+      allow update: if isStaff() &&
+                    isValidCase(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt', 'createdBy']);
+      allow delete: if isAdmin();
+    }
+
+    // 4. Hearings (Audiencias): hearings/{hearingId}
+    match /hearings/{hearingId} {
+      allow read: if isStaff();
+      allow create: if isStaff() && isValidHearing(request.resource.data);
+      allow update: if isStaff() &&
+                    isValidHearing(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt', 'createdBy']);
+      allow delete: if isAdmin() || isAbogado();
+    }
+
+    // 5. Documents (Documentos): documents/{docId}
+    match /documents/{docId} {
+      allow read: if isStaff();
+      allow create: if isStaff() && isValidDocument(request.resource.data);
+      allow update: if isStaff() &&
+                    isValidDocument(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt', 'createdBy']);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Tasks (Tareas): tasks/{taskId}
+    match /tasks/{taskId} {
+      allow read: if isStaff();
+      allow create: if isStaff() && isValidTask(request.resource.data);
+      allow update: if isStaff() &&
+                    isValidTask(request.resource.data) &&
+                    areImmutableFieldsUnchanged(['createdAt', 'createdBy']);
+      allow delete: if isAdmin() || isAbogado();
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
