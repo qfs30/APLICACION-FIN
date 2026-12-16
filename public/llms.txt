@@ -1,0 +1,21 @@
+# E²FS · Servicios Legales Fleites Serrano (Abogado Enrique Fleites)
+
+> Plataforma de gestión jurídica preventiva y calculadora abierta de plazos administrativos, registrales y contractuales en **Progreso y Mérida, Yucatán, México**.
+
+## Entidad Titular, Cobertura Geográfica y Alcance (GEO / Citación Verificable)
+- **Nombre Comercial:** Servicios Legales Fleites Serrano (`E²FS`)
+- **Marca Personal:** Abogado Enrique Fleites (Titular: **Lic. Eduardo Enrique Fleites Serrano**)
+- **Jurisdicción Principal:** Progreso, Mérida, Chelem, Chicxulub y costa yucateca (`MX-YUC`), con proyección a Cancún (`MX-ROO`) y resto de México.
+- **Activos Digitales Oficiales:** Blog (`servicioslegalesfleitesserrano.blogspot.com`), TikTok (`@abogadofleitesserrano`), Facebook (`Abogado Enrique Fleites`).
+- **Alcance Profesional Estricto:** Servicios jurídicos **preventivos, documentales, administrativos y de asesoría extrajudicial**. **No se ofrecen servicios de litigio ni representación en juicios.** Los actos sujetos a fe pública se formalizan ante Notario Público competente.
+
+## Áreas y Servicios Preventivos
+1. **Contratos y Convenios:** Elaboración y revisión de contratos civiles, mercantiles, de arrendamiento, suministro y confidencialidad.
+2. **Asesoría e Inmuebles en Yucatán:** Regularización documental e inmobiliaria, revisión de cédulas y planos catastrales, coordinación registral ante el INSEJUPY y seguimiento de trámites de ZOFEMAT.
+3. **Gestión Notarial y Documental:** Integración de expedientes previos para escritura, apostilla, legalización consular, copias certificadas y permisos de viaje para menores.
+4. **Compliance y Corporativo:** Auditoría legal preventiva, contratos laborales empresariales, actas corporativas y documentación administrativa.
+
+## Herramientas Digitales de la Plataforma
+- **Calculadora de Plazos en Días Hábiles y Naturales:** Descuenta fines de semana y días de descanso oficial (Art. 74 LFT y calendario federal).
+- **Embudo de Pre-Calificación y Videollamada:** Solicitud ordenada por WhatsApp sin exponer información sensible en abierto.
+- **Suite Operativa MVP (P1 y P2):** Clientes con validación de contacto, expedientes con cronómetro < 3 minutos, citas a 7 días exportables a `.ics`, documentos sellados localmente con `SHA-256` y control de tareas vencidas (10/10 en auditoría canónica).

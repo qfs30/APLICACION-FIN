@@ -1,0 +1,18 @@
+{
+  "name": "E²FS · Servicios Legales Fleites Serrano",
+  "short_name": "E²FS Legal",
+  "description": "Suite jurídica preventiva, control de expedientes y calculadora de plazos en Progreso y Mérida, Yucatán.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F7FA",
+  "theme_color": "#0B2637",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
