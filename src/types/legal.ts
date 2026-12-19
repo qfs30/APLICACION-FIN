@@ -1,12 +1,21 @@
 export type UserRole = 'admin' | 'abogado' | 'auxiliar';
 
+export interface UserAccount {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+  authProvider: 'local' | 'firebase';
+}
+
 export interface StaffMember {
   id: string;
   name: string;
   role: UserRole;
   roleLabel: string;
-  specialty: string;
-  cedulaProfesional: string;
   email: string;
 }
 
