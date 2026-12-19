@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clock, Database, ShieldCheck, Upload, X } from 'lucide-react';
-import { FLEISER_STAFF } from '../data/seedDataset';
+import { Clock, Database, ShieldCheck, Trash2, Upload, X } from 'lucide-react';
 import {
   getEnvOrSavedFirebaseConfig,
   saveFirebaseRuntimeConfig,
@@ -24,6 +23,7 @@ import type {
   LegalDocument,
   LegalMatter,
   LegalTask,
+  StaffMember,
   TaskPriority,
   TaskStatus,
 } from '../types/legal';
@@ -92,7 +92,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={nombreCompleto}
               onChange={(e) => setNombreCompleto(e.target.value)}
-              placeholder="Ej. Desarrolladora Costera Montejo S.A. de C.V."
+              placeholder="Nombre completo o razón social del cliente"
             />
             {errors.nombreCompleto && <span className="field-error">{errors.nombreCompleto}</span>}
           </div>
@@ -104,7 +104,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={documentoIdentificacion}
               onChange={(e) => setDocumentoIdentificacion(e.target.value)}
-              placeholder="Ej. RFC: DCM1904128A1"
+              placeholder="RFC, CURP o número de identificación"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const ClientModal: React.FC<{
               className="input"
               value={telefono}
               onChange={(e) => setTelefono(e.target.value)}
-              placeholder="Ej. +52 999 944 1201"
+              placeholder="Teléfono a 10 dígitos"
             />
             {errors.telefono && <span className="field-error">{errors.telefono}</span>}
           </div>
@@ -128,20 +128,20 @@ export const ClientModal: React.FC<{
               className="input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="contacto@empresa.com.mx"
+              placeholder="correo@dominio.com"
             />
             {errors.email && <span className="field-error">{errors.email}</span>}
             {errors.contacto && <span className="field-error">{errors.contacto}</span>}
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="cli-domicilio">Domicilio en Yucatán / México</label>
+            <label htmlFor="cli-domicilio">Domicilio</label>
             <input
               id="cli-domicilio"
               className="input"
               value={domicilio}
               onChange={(e) => setDomicilio(e.target.value)}
-              placeholder="Calle, número, colonia o comisaría, Progreso / Mérida, Yucatán"
+              placeholder="Calle, número, colonia, municipio y estado"
             />
           </div>
 
@@ -165,6 +165,7 @@ export const ClientModal: React.FC<{
 /* 2. MODAL EXPEDIENTE CON CRONÓMETRO EN VIVO (< 3 MINUTOS META MVP) */
 export const CaseModal: React.FC<{
   clients: Client[];
+  staffMembers: StaffMember[];
   nextCaseNumber: string;
   preselectedClientId?: string;
   activeStaffName: string;
@@ -173,6 +174,7 @@ export const CaseModal: React.FC<{
   onClose: () => void;
 }> = ({
   clients,
+  staffMembers,
   nextCaseNumber,
   preselectedClientId,
   activeStaffName,
@@ -281,7 +283,11 @@ export const CaseModal: React.FC<{
               value={clienteId}
               onChange={(e) => setClienteId(e.target.value)}
             >
-              <option value="">Seleccione un cliente...</option>
+              <option value="">
+                {clients.length === 0
+                  ? 'Primero registra un cliente...'
+                  : 'Seleccione un cliente...'}
+              </option>
               {clients.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.nombreCompleto} ({c.documentoIdentificacion || c.telefono || c.email})
@@ -298,7 +304,7 @@ export const CaseModal: React.FC<{
               className="input"
               value={caratula}
               onChange={(e) => setCaratula(e.target.value)}
-              placeholder="Ej. Regularización catastral, cédula vigente y gestión notarial de predio"
+              placeholder="Descripción del contrato, trámite o regularización"
             />
             {errors.caratula && <span className="field-error">{errors.caratula}</span>}
           </div>
@@ -321,7 +327,7 @@ export const CaseModal: React.FC<{
               className="input mono"
               value={expedienteJudicial}
               onChange={(e) => setExpedienteJudicial(e.target.value)}
-              placeholder="Ej. INSE-2026-412 / Folio Electrónico"
+              placeholder="Folio de dependencia o escritura"
             />
           </div>
 
@@ -373,7 +379,7 @@ export const CaseModal: React.FC<{
               className="input"
               value={juzgado}
               onChange={(e) => setJuzgado(e.target.value)}
-              placeholder="Ej. INSEJUPY Yucatán / Catastro de Progreso / Notaría Pública"
+              placeholder="INSEJUPY, Catastro Municipal, Notaría Pública o dependencia"
             />
           </div>
 
@@ -385,7 +391,7 @@ export const CaseModal: React.FC<{
               value={responsable}
               onChange={(e) => setResponsable(e.target.value)}
             >
-              {FLEISER_STAFF.map((s) => (
+              {staffMembers.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name} ({s.roleLabel})
                 </option>
@@ -426,18 +432,17 @@ export const CaseModal: React.FC<{
 /* 3. MODAL CITAS, FIRMAS NOTARIALES Y COMPARECENCIAS ADMINISTRATIVAS (P1) */
 export const HearingModal: React.FC<{
   cases: LegalCase[];
+  staffMembers: StaffMember[];
   preselectedCaseId?: string;
   activeStaffName: string;
   onSave: (hearing: Hearing) => void;
   onClose: () => void;
-}> = ({ cases, preselectedCaseId, activeStaffName, onSave, onClose }) => {
+}> = ({ cases, staffMembers, preselectedCaseId, activeStaffName, onSave, onClose }) => {
   const [expedienteId, setExpedienteId] = useState(preselectedCaseId || cases[0]?.id || '');
-  const [tipo, setTipo] = useState('Cita de Firma de Escritura / Revisión Notarial');
+  const [tipo, setTipo] = useState('');
   const [fecha, setFecha] = useState(formatLocalISODate());
-  const [hora, setHora] = useState('10:30');
-  const [lugarModalidad, setLugarModalidad] = useState(
-    'Notaría Pública / INSEJUPY Mérida, Yucatán (Presencial)'
-  );
+  const [hora, setHora] = useState('10:00');
+  const [lugarModalidad, setLugarModalidad] = useState('');
   const [responsable, setResponsable] = useState(activeStaffName);
   const [notas, setNotas] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -495,6 +500,9 @@ export const HearingModal: React.FC<{
               value={expedienteId}
               onChange={(e) => setExpedienteId(e.target.value)}
             >
+              <option value="">
+                {cases.length === 0 ? 'Primero crea un expediente...' : 'Seleccione un expediente...'}
+              </option>
               {cases.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.numeroInterno} — {c.caratula}
@@ -511,6 +519,7 @@ export const HearingModal: React.FC<{
               className="input"
               value={tipo}
               onChange={(e) => setTipo(e.target.value)}
+              placeholder="Ej. Firma en notaría, videollamada o trámite en ventanilla"
             />
             {errors.tipo && <span className="field-error">{errors.tipo}</span>}
           </div>
@@ -546,6 +555,7 @@ export const HearingModal: React.FC<{
               className="input"
               value={lugarModalidad}
               onChange={(e) => setLugarModalidad(e.target.value)}
+              placeholder="Ubicación presencial o plataforma de videollamada"
             />
             {errors.lugarModalidad && <span className="field-error">{errors.lugarModalidad}</span>}
           </div>
@@ -558,7 +568,7 @@ export const HearingModal: React.FC<{
               value={responsable}
               onChange={(e) => setResponsable(e.target.value)}
             >
-              {FLEISER_STAFF.map((s) => (
+              {staffMembers.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name} ({s.roleLabel})
                 </option>
@@ -573,7 +583,7 @@ export const HearingModal: React.FC<{
               className="input"
               value={notas}
               onChange={(e) => setNotas(e.target.value)}
-              placeholder="Ej. Identificación oficial vigente, constancia fiscal y recibo de derechos"
+              placeholder="Notas internas de preparación"
             />
           </div>
 
@@ -597,11 +607,12 @@ export const HearingModal: React.FC<{
 /* 4. MODAL DOCUMENTO CON CERTIFICACIÓN CRIPTOGRÁFICA SHA-256 (P2) */
 export const DocumentModal: React.FC<{
   cases: LegalCase[];
+  staffMembers: StaffMember[];
   preselectedCaseId?: string;
   activeStaffName: string;
   onSave: (docRecord: LegalDocument) => void;
   onClose: () => void;
-}> = ({ cases, preselectedCaseId, activeStaffName, onSave, onClose }) => {
+}> = ({ cases, staffMembers, preselectedCaseId, activeStaffName, onSave, onClose }) => {
   const [expedienteId, setExpedienteId] = useState(preselectedCaseId || cases[0]?.id || '');
   const [tipo, setTipo] = useState<DocumentType>('Contrato / Convenio');
   const [fecha, setFecha] = useState(formatLocalISODate());
@@ -620,7 +631,7 @@ export const DocumentModal: React.FC<{
     setNombreArchivo(file.name);
     setTamanoBytes(file.size);
     if (!descripcion.trim()) {
-      setDescripcion(`Carga verificada de instrumento ${file.name}`);
+      setDescripcion(`Archivo integrado: ${file.name}`);
     }
     setHashing(true);
     try {
@@ -684,6 +695,9 @@ export const DocumentModal: React.FC<{
               value={expedienteId}
               onChange={(e) => setExpedienteId(e.target.value)}
             >
+              <option value="">
+                {cases.length === 0 ? 'Primero crea un expediente...' : 'Seleccione un expediente...'}
+              </option>
               {cases.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.numeroInterno} — {c.caratula}
@@ -750,7 +764,7 @@ export const DocumentModal: React.FC<{
               <span>
                 {nombreArchivo
                   ? `${nombreArchivo} (${Math.round(tamanoBytes / 1024)} KB)`
-                  : 'Elegir PDF, DOCX o imagen de documento/cédula...'}
+                  : 'Elegir PDF, DOCX o imagen...'}
               </span>
             </label>
             <input
@@ -779,13 +793,13 @@ export const DocumentModal: React.FC<{
           </div>
 
           <div className="field-group span-2">
-            <label htmlFor="doc-desc">Descripción / Síntesis del Instrumento o Constancia *</label>
+            <label htmlFor="doc-desc">Descripción / Síntesis del Documento *</label>
             <input
               id="doc-desc"
               className="input"
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
-              placeholder="Ej. Cédula catastral actualizada y plano verificado en Progreso, Yucatán"
+              placeholder="Descripción breve del documento o constancia"
             />
             {errors.descripcion && <span className="field-error">{errors.descripcion}</span>}
           </div>
@@ -798,7 +812,7 @@ export const DocumentModal: React.FC<{
               value={responsableCarga}
               onChange={(e) => setResponsableCarga(e.target.value)}
             >
-              {FLEISER_STAFF.map((s) => (
+              {staffMembers.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name} ({s.roleLabel})
                 </option>
@@ -838,6 +852,7 @@ export const DocumentModal: React.FC<{
 export const TaskModal: React.FC<{
   cases: LegalCase[];
   clients: Client[];
+  staffMembers: StaffMember[];
   preselectedCaseId?: string;
   prefilledTitle?: string;
   prefilledDeadline?: string;
@@ -847,6 +862,7 @@ export const TaskModal: React.FC<{
 }> = ({
   cases,
   clients,
+  staffMembers,
   preselectedCaseId,
   prefilledTitle,
   prefilledDeadline,
@@ -854,8 +870,12 @@ export const TaskModal: React.FC<{
   onSave,
   onClose,
 }) => {
-  const [vinculoTipo, setVinculoTipo] = useState<'expediente' | 'cliente'>('expediente');
-  const [vinculoId, setVinculoId] = useState(preselectedCaseId || cases[0]?.id || '');
+  const [vinculoTipo, setVinculoTipo] = useState<'expediente' | 'cliente'>(
+    cases.length > 0 ? 'expediente' : 'cliente'
+  );
+  const [vinculoId, setVinculoId] = useState(
+    preselectedCaseId || (cases.length > 0 ? cases[0]?.id : clients[0]?.id) || ''
+  );
   const [titulo, setTitulo] = useState(prefilledTitle ?? '');
   const [responsable, setResponsable] = useState(activeStaffName);
   const [fechaLimite, setFechaLimite] = useState(prefilledDeadline || formatLocalISODate());
@@ -937,6 +957,7 @@ export const TaskModal: React.FC<{
               value={vinculoId}
               onChange={(e) => setVinculoId(e.target.value)}
             >
+              <option value="">Seleccione...</option>
               {vinculoTipo === 'expediente'
                 ? cases.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -959,7 +980,7 @@ export const TaskModal: React.FC<{
               className="input"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
-              placeholder="Ej. Recoger certificado de libertad de gravamen en INSEJUPY Mérida"
+              placeholder="Descripción clara de la gestión a cumplir"
             />
             {errors.titulo && <span className="field-error">{errors.titulo}</span>}
           </div>
@@ -998,7 +1019,7 @@ export const TaskModal: React.FC<{
               value={responsable}
               onChange={(e) => setResponsable(e.target.value)}
             >
-              {FLEISER_STAFF.map((s) => (
+              {staffMembers.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name} ({s.roleLabel})
                 </option>
@@ -1037,17 +1058,18 @@ export const TaskModal: React.FC<{
   );
 };
 
-/* 6. MODAL CONECTOR CLOUD FIRESTORE & RESPALDO JSON */
+/* 6. MODAL CONECTOR CLOUD FIRESTORE & RESPALDO JSON (SOLO ADMIN) */
 export const CloudConfigModal: React.FC<{
   onExportJson: () => void;
-  onResetSeed: () => void;
+  onClearLocalData: () => void;
   onConfigSaved: () => void;
   onClose: () => void;
-}> = ({ onExportJson, onResetSeed, onConfigSaved, onClose }) => {
+}> = ({ onExportJson, onClearLocalData, onConfigSaved, onClose }) => {
   const existing = getEnvOrSavedFirebaseConfig();
   const [projectId, setProjectId] = useState(existing?.projectId ?? '');
   const [apiKey, setApiKey] = useState(existing?.apiKey ?? '');
   const [authDomain, setAuthDomain] = useState(existing?.authDomain ?? '');
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const handleSaveCloud = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1070,8 +1092,8 @@ export const CloudConfigModal: React.FC<{
       <div className="modal-card">
         <div className="modal-header">
           <div>
-            <span className="eyebrow">Infraestructura & Respaldo · Firebase + Local</span>
-            <h2 id="modal-cld-h">Sincronización Cloud Firestore y Datos</h2>
+            <span className="eyebrow">Solo Administrador · Firebase Auth + Cloud Firestore</span>
+            <h2 id="modal-cld-h">Sincronización en la Nube y Respaldo</h2>
           </div>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             <X size={18} />
@@ -1079,11 +1101,11 @@ export const CloudConfigModal: React.FC<{
         </div>
 
         <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)', marginBottom: '1rem' }}>
-          La suite guarda cambios de inmediato en almacenamiento local del navegador e incluye reglas
-          de seguridad <span className="mono">firestore.rules</span> por roles (
-          <span className="mono">admin</span>, <span className="mono">abogado</span>,{' '}
-          <span className="mono">auxiliar</span>). Si conectas un proyecto de Firebase, sincroniza
-          automáticamente las colecciones en la nube.
+          Sin Firebase conectado, las cuentas y expedientes se guardan de forma privada en este
+          dispositivo. Al ingresar las credenciales de tu proyecto de Firebase (con{' '}
+          <span className="mono">Authentication</span> y <span className="mono">firestore.rules</span>{' '}
+          activos), cada colaborador inicia sesión desde su propio equipo o celular y tú administras
+          sus permisos en tiempo real.
         </p>
 
         <form onSubmit={handleSaveCloud} className="form-grid-2">
@@ -1094,7 +1116,7 @@ export const CloudConfigModal: React.FC<{
               className="input mono"
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              placeholder="e2fs-servicios-legales"
+              placeholder="tu-proyecto-firebase"
             />
           </div>
           <div className="field-group">
@@ -1104,7 +1126,7 @@ export const CloudConfigModal: React.FC<{
               className="input mono"
               value={authDomain}
               onChange={(e) => setAuthDomain(e.target.value)}
-              placeholder="e2fs-servicios-legales.firebaseapp.com"
+              placeholder="tu-proyecto-firebase.firebaseapp.com"
             />
           </div>
           <div className="field-group span-2">
@@ -1133,9 +1155,27 @@ export const CloudConfigModal: React.FC<{
               <button type="button" className="btn btn-secondary btn-sm" onClick={onExportJson}>
                 Exportar Respaldo JSON
               </button>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={onResetSeed}>
-                Restaurar Carga de Prueba MVP
-              </button>
+              {!confirmClear ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => setConfirmClear(true)}
+                >
+                  <Trash2 size={13} />
+                  Vaciar Datos Locales
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    onClearLocalData();
+                    setConfirmClear(false);
+                  }}
+                >
+                  Confirmar Vaciar Todo
+                </button>
+              )}
             </div>
 
             <button type="submit" className="btn btn-primary btn-sm">

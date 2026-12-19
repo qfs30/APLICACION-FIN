@@ -1,11 +1,9 @@
 import type { FirebaseApp } from 'firebase/app';
 import type { Firestore } from 'firebase/firestore';
-import { buildSeedDatabase } from '../data/seedDataset';
-import { formatLocalISODate } from './legalEngine';
 import type { FleiserDatabase } from '../types/legal';
 
-const STORAGE_KEY = 'e2fs_legal_suite_db_v2';
-const FIREBASE_CFG_KEY = 'e2fs_firebase_runtime_cfg_v2';
+const STORAGE_KEY = 'e2fs_legal_suite_real_db_v3';
+const FIREBASE_CFG_KEY = 'e2fs_firebase_runtime_cfg_v3';
 
 export interface FirebaseRuntimeConfig {
   apiKey: string;
@@ -18,6 +16,16 @@ export interface FirebaseRuntimeConfig {
 
 let cachedApp: FirebaseApp | null = null;
 let cachedDb: Firestore | null = null;
+
+export function createEmptyDatabase(): FleiserDatabase {
+  return {
+    clients: [],
+    cases: [],
+    hearings: [],
+    documents: [],
+    tasks: [],
+  };
+}
 
 export function getEnvOrSavedFirebaseConfig(): FirebaseRuntimeConfig | null {
   const envApiKey = import.meta.env.VITE_FIREBASE_API_KEY as string | undefined;
@@ -60,26 +68,40 @@ export function saveFirebaseRuntimeConfig(cfg: FirebaseRuntimeConfig | null): vo
   window.localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
 }
 
-export async function getFirestoreInstance(): Promise<Firestore | null> {
-  if (cachedDb) return cachedDb;
+export async function getFirebaseAppInstance(): Promise<FirebaseApp | null> {
+  if (cachedApp) return cachedApp;
   const cfg = getEnvOrSavedFirebaseConfig();
   if (!cfg) return null;
   try {
-    const [{ initializeApp }, { getFirestore }] = await Promise.all([
-      import('firebase/app'),
-      import('firebase/firestore'),
-    ]);
-    cachedApp = initializeApp(cfg, 'fleiser-legal-suite');
-    cachedDb = getFirestore(cachedApp);
+    const { getApps, initializeApp } = await import('firebase/app');
+    const existing = getApps().find((a) => a.name === 'e2fs-legal-suite');
+    cachedApp = existing || initializeApp(cfg, 'e2fs-legal-suite');
+    return cachedApp;
+  } catch {
+    return null;
+  }
+}
+
+export async function getFirestoreInstance(): Promise<Firestore | null> {
+  if (cachedDb) return cachedDb;
+  const app = await getFirebaseAppInstance();
+  if (!app) return null;
+  try {
+    const { getFirestore } = await import('firebase/firestore');
+    cachedDb = getFirestore(app);
     return cachedDb;
   } catch {
     return null;
   }
 }
 
+/**
+ * Carga los registros reales del despacho almacenados localmente.
+ * Siempre inicia 100% vacío (cero clientes, expedientes o citas falsas).
+ */
 export function loadLocalDatabase(): FleiserDatabase {
   if (typeof window === 'undefined') {
-    return buildSeedDatabase(formatLocalISODate());
+    return createEmptyDatabase();
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -96,11 +118,9 @@ export function loadLocalDatabase(): FleiserDatabase {
       }
     }
   } catch {
-    // Fallback to benchmark seed
+    // Fallback to clean empty database
   }
-  const initial = buildSeedDatabase(formatLocalISODate());
-  saveLocalDatabase(initial);
-  return initial;
+  return createEmptyDatabase();
 }
 
 export function saveLocalDatabase(db: FleiserDatabase): void {
@@ -112,10 +132,10 @@ export function saveLocalDatabase(db: FleiserDatabase): void {
   }
 }
 
-export function resetToBenchmarkDatabase(): FleiserDatabase {
-  const fresh = buildSeedDatabase(formatLocalISODate());
-  saveLocalDatabase(fresh);
-  return fresh;
+export function clearLocalDatabase(): FleiserDatabase {
+  const empty = createEmptyDatabase();
+  saveLocalDatabase(empty);
+  return empty;
 }
 
 export async function syncEntityToFirestore<T extends { id: string }>(
@@ -127,6 +147,21 @@ export async function syncEntityToFirestore<T extends { id: string }>(
   try {
     const { doc, setDoc } = await import('firebase/firestore');
     await setDoc(doc(firestore, collectionName, record.id), record, { merge: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteEntityFromFirestore(
+  collectionName: 'clients' | 'cases' | 'hearings' | 'documents' | 'tasks',
+  id: string
+): Promise<boolean> {
+  const firestore = await getFirestoreInstance();
+  if (!firestore) return false;
+  try {
+    const { deleteDoc, doc } = await import('firebase/firestore');
+    await deleteDoc(doc(firestore, collectionName, id));
     return true;
   } catch {
     return false;
@@ -145,7 +180,6 @@ export async function pullDatabaseFromFirestore(): Promise<FleiserDatabase | nul
       getDocs(collection(firestore, 'documents')),
       getDocs(collection(firestore, 'tasks')),
     ]);
-    if (clientsSnap.empty && casesSnap.empty) return null;
     return {
       clients: clientsSnap.docs.map((d) => d.data() as FleiserDatabase['clients'][number]),
       cases: casesSnap.docs.map((d) => d.data() as FleiserDatabase['cases'][number]),

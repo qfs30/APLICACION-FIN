@@ -116,6 +116,14 @@ service cloud.firestore {
       return /databases/$(database)/documents/users/$(request.auth.uid);
     }
 
+    function isPrimaryAdminEmail() {
+      return isAuthenticated() &&
+             'email' in request.auth.token &&
+             request.auth.token.email == 'enriqueserrano300594@gmail.com' &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true;
+    }
+
     function isActiveUser() {
       return isAuthenticated() &&
              exists(currentUserPath()) &&
@@ -123,8 +131,8 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isActiveUser() &&
-             get(currentUserPath()).data.role == 'admin';
+      return isPrimaryAdminEmail() ||
+             (isActiveUser() && get(currentUserPath()).data.role == 'admin');
     }
 
     function isAbogado() {
@@ -138,8 +146,8 @@ service cloud.firestore {
     }
 
     function isStaff() {
-      return isActiveUser() &&
-             get(currentUserPath()).data.role in ['admin', 'abogado', 'auxiliar'];
+      return isPrimaryAdminEmail() ||
+             (isActiveUser() && get(currentUserPath()).data.role in ['admin', 'abogado', 'auxiliar']);
     }
 
     // ===============================================================
@@ -393,9 +401,19 @@ service cloud.firestore {
       // Active firm staff can read firm profiles; authenticated users can check their own profile doc
       allow read: if isStaff() || isOwner(userId);
 
-      // Self-registration strictly locked to 'auxiliar' (prevents privilege escalation); admins can provision any valid role
+      // Primary admin can bootstrap own active admin profile; self-registration is strictly locked to inactive 'auxiliar' (pending admin approval); admins can provision any valid role/status
       allow create: if isValidUser(request.resource.data) && (
-        (isOwner(userId) && request.resource.data.role == 'auxiliar') ||
+        (
+          isOwner(userId) &&
+          isPrimaryAdminEmail() &&
+          request.resource.data.role == 'admin' &&
+          request.resource.data.active == true
+        ) ||
+        (
+          isOwner(userId) &&
+          request.resource.data.role == 'auxiliar' &&
+          request.resource.data.active == false
+        ) ||
         isAdmin()
       );
 
